@@ -2,7 +2,7 @@
    À CHAQUE MISE À JOUR DU SITE : augmente VERSION (v1 → v2 → v3…)
    pour que les utilisateurs reçoivent la nouvelle version.
    Ce fichier ne touche jamais aux données (localStorage). */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PREFIX = 'ligne-etudiante-';
 const CACHE = PREFIX + VERSION;
 const FONTS = PREFIX + 'fonts';
@@ -47,7 +47,8 @@ async function trim(name, max) {
 async function page(req) {
   const c = await caches.open(CACHE);
   try {
-    const res = await fetch(req);
+    /* no-cache : redemande toujours au serveur si la page a changé */
+    const res = await fetch(new Request(req, { cache: 'no-cache' }));
     if (res && res.ok) c.put('./index.html', res.clone());
     return res;
   } catch (e) {
@@ -61,7 +62,7 @@ async function page(req) {
 async function asset(req) {
   const c = await caches.open(CACHE);
   const hit = await c.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => {
+  const net = fetch(new Request(req, { cache: 'no-cache' })).then((res) => {
     if (res && res.ok) c.put(req, res.clone());
     return res;
   }).catch(() => null);
