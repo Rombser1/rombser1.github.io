@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligne Étudiante</title>
+<meta name="description" content="Outils gratuits pour étudiants : calcule ta moyenne par semestre et ta moyenne annuelle, la note qu'il te faut au prochain partiel, et simule ton budget du mois. Sans inscription.">
+<meta property="og:title" content="Ligne Étudiante · moyenne et budget étudiant">
+<meta property="og:description" content="Moyenne par semestre, note à viser au partiel et budget du mois. Gratuit, sans inscription, tes données restent sur ton appareil.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ligne Étudiante">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="Ligne Étudiante">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111'/%3E%3Cpath d='M116 120h76v196h108v76H116z' fill='%23fff'/%3E%3Ccircle cx='358' cy='354' r='38' fill='%231f4bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, friendly "tu" — a clean study tool.
+   IDEA: a minimalist ruled notebook — white page, hairlines, one electric blue for what matters.
+   PICTURE: the live result, huge and black, beside a quiet table of inputs.
+   COLOUR and TYPE: white, ink #111, greys, blue #1f4bff; Manrope 800 for numbers and titles.
+   LAYOUT: hairline nav, hero (text + live summary card), tabbed tool panel, guide, FAQ, aides, footer. */
+:root{color-scheme:light;--ink:#111;--mut:#6b6b6b;--line:#ececec;--soft:#f6f6f6;--blue:#1f4bff;--blue2:#f0f3ff;
+ --ok:#0f8a4b;--ok2:#e9f7ef;--bad:#c62828;--bad2:#fdecec;--warn:#8a5a00;--warn2:#fff5d6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.03em}
+h1{font-size:clamp(40px,6vw,66px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,8vw,104px) 0}
+.mut{color:var(--mut)}
+.kicker{font-size:14px;font-weight:600;color:var(--blue)}
+.lead{font-size:18px;color:var(--mut);max-width:58ch;margin-top:16px;line-height:1.65}
+/* nav */
+.netbar{position:sticky;top:64px;z-index:29;background:var(--warn2);color:#5c3c00;text-align:center;font-size:14px;font-weight:600;padding:9px 16px;border-bottom:1px solid #f0dfa6}
+.updbar{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1.5px solid var(--blue);box-shadow:0 12px 30px rgba(17,17,17,.14);border-radius:14px;padding:10px 12px 10px 18px;font-weight:600;font-size:15px;max-width:calc(100vw - 32px)}
+.inst{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ioshelp{margin-top:14px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;color:#333;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ioshelp .x{width:36px;height:36px;font-size:18px;flex:none}
+.ios-share{display:inline-block;vertical-align:-3px;margin:0 2px}
+@media(display-mode:standalone){.top{padding-top:env(safe-area-inset-top,0px)}.netbar{top:calc(64px + env(safe-area-inset-top,0px))}footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}}
+.wrap{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px;min-height:64px}
+.logo{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.logo span{color:var(--blue)}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;color:#555;font-weight:500;padding:10px 14px;border-radius:10px;font-size:15px}
+.top nav a:hover{color:var(--ink);background:var(--soft)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:border-color .15s,background .15s}
+.btn:hover{border-color:#c8c8c8}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{background:#1a3fe0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--mut)}
+.panel{border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 30px 60px rgba(17,17,17,.06);background:#fff}
+.sum-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.huge{font-size:clamp(64px,9vw,96px);font-weight:800;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.huge small{font-size:.24em;color:var(--mut);font-weight:500;letter-spacing:0;margin-left:6px}
+.track{height:6px;border-radius:3px;background:#f0f0f0;margin:22px 0 6px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--blue);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.track b{position:absolute;top:-5px;bottom:-5px;left:50%;width:2px;background:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.lines{margin-top:20px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.line span:last-child{font-weight:700;white-space:nowrap}
+/* tools */
+.tabs{display:inline-flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-top:28px}
+.tab{min-height:46px;padding:0 22px;border:0;border-radius:11px;background:transparent;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tool{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.box{border:1px solid var(--line);border-radius:20px;padding:26px}
+.box-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:14px;color:#444;margin-bottom:18px}
+.thead,.r{display:grid;gap:10px;align-items:center}
+.rm{grid-template-columns:minmax(0,1fr) 92px 76px 44px 44px}
+.mat{border:1px solid var(--line);border-radius:14px;padding:8px}
+.mat.open{border-color:#d6d6d6;background:#fcfcfc}
+.mg{min-height:46px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;padding-right:4px}
+.mg small{font-weight:500;font-size:11.5px;color:var(--mut)}
+.tog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer;font-size:18px;transition:transform .2s}
+.tog:hover{background:var(--soft);color:var(--ink)}
+.tog[aria-expanded=true]{transform:rotate(180deg);color:var(--blue)}
+.evs{margin:8px 4px 4px;padding-top:10px;border-top:1px solid var(--line)}
+.evh,.ev{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 84px 44px;gap:8px;align-items:center}
+.evh{font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.evh span:not(:first-child){text-align:right}
+.ev+.ev{margin-top:8px}
+.ev select{padding:8px 6px;font-size:15px}
+.evbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.evbar .ghost{min-height:40px}
+.evset{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font-size:14px}
+.evset label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:40px}
+.evset select{width:auto;min-height:40px;font-size:14px}
+.evwarn{font-size:13px;color:#5c3c00;background:var(--warn2);border-radius:10px;padding:8px 12px;margin-top:10px}
+.simbtn{color:var(--blue)!important;border-color:var(--blue)!important}
+.simbtn:hover{background:var(--blue2)!important}
+.simbox{margin-top:28px;border:1.5px solid var(--blue);border-radius:20px;background:#fff;overflow:hidden}
+.simban{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--blue2);color:#1a3fe0;padding:12px 20px;font-weight:600;font-size:15px}
+.simban .ghost{min-height:40px;background:#fff}
+.simin{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:26px}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;accent-color:var(--blue);cursor:pointer}
+input[type=range]:focus{box-shadow:none}
+input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.simrow{padding:12px 0;border-top:1px solid var(--line)}
+.simrow .sh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.simrow .sn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.simrow .sn small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.simrow .sv{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.simrow .sv small{font-size:14px;color:var(--mut);font-weight:500}
+.simrow .sc{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.simrow.unset .sv{color:#b5b5b5}.simrow.unset input[type=range]{opacity:.5}
+.simglob{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.scen .ghost{min-height:42px}
+.delta{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.smk{position:relative;height:12px;border-radius:6px;background:#f0f0f0;margin:26px 0 8px}
+.smk .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#cfd9ff;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.smk .m{position:absolute;top:-7px;bottom:-7px;width:3px;border-radius:2px;transform:translateX(-50%);transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.smleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.smleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.synth{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600}
+.smat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.smat .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smat .vv{white-space:nowrap;font-variant-numeric:tabular-nums}
+.smat .vv b{font-weight:800}
+.tagv{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.thr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.thr div{background:#fff;padding:10px 12px}.thr small{display:block;font-size:12.5px;color:var(--mut)}.thr strong{font-size:16px;white-space:nowrap}
+.need3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.need3 label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.need3 .full{grid-column:1/-1}
+.rb{grid-template-columns:minmax(0,1fr) 124px 44px}
+.rd{grid-template-columns:minmax(0,1fr) 118px 110px 44px}
+select{font:inherit;font-size:15px;width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.sol{margin-top:28px;display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}
+.split{display:grid;gap:18px;margin-top:16px}
+.split .hd2{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.split .hd2 b{white-space:nowrap}
+.strack{position:relative;height:8px;border-radius:4px;background:#f0f0f0;margin-top:8px}
+.strack i{position:absolute;inset:0 auto 0 0;border-radius:4px;transition:width .5s}
+.strack b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.ideal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.ideal div{background:#fff;padding:12px 14px}.ideal small{display:block;font-size:13px;color:var(--mut)}.ideal strong{font-size:18px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chipb{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.chipb:hover{border-color:var(--blue);color:var(--blue)}
+.views{margin-top:28px}
+.rule{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.rule select{width:auto;min-width:200px}
+.perso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.perso label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;margin-top:20px}
+.donut svg{width:150px;height:150px;display:block}
+.legend{display:grid;gap:8px;font-size:14px}
+.legend div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px}
+.legend b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.form{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:10px}
+.form .full{grid-column:1/-1}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.ent{display:grid;grid-template-columns:62px minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ent .dt{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.ent .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ent .nm small{display:block;color:var(--mut);font-size:12px}
+.ent .am{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut);font-size:15px;margin-top:14px}
+.cmp{display:grid;gap:16px;margin-top:14px}
+.goal{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.goal:first-child{border-top:0}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;align-items:center}
+.rg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rg2 label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.gcard{padding:16px 0;border-top:1px solid var(--line)}
+.gcard:first-of-type{border-top:0}
+.gcard .top2{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.gcard .top2 span:last-child{white-space:nowrap;color:var(--blue)}
+.tips{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.tips li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.tips li::before{content:"→";font-weight:800;color:var(--blue)}
+.tips strong{display:block;margin-bottom:2px}
+.tips p{color:var(--mut);font-size:15px}
+.thead{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.thead span:nth-child(2),.thead span:nth-child(3){text-align:right}
+.thead.rm{padding-left:9px;padding-right:9px}
+.rows{display:grid;gap:8px}
+input{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:hover{border-color:#d6d6d6}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input.err{border-color:var(--bad);background:var(--bad2)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.x{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#aaa;font-size:22px;cursor:pointer}
+.x:hover{background:var(--bad2);color:var(--bad)}
+.add{margin-top:12px;width:100%;min-height:48px;border:1px dashed #cfcfcf;border-radius:12px;background:transparent;font:inherit;font-weight:600;color:var(--blue);cursor:pointer}
+.add:hover{background:var(--blue2);border-color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.ghost{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+.ghost:hover{background:var(--soft)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.side{position:sticky;top:84px;display:grid;gap:18px}
+.label{font-size:14px;font-weight:600;color:var(--mut)}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.grid2 div{background:#fff;padding:12px 14px}
+.grid2 small{display:block;font-size:13px;color:var(--mut)}
+.grid2 strong{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.need{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.need label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.needres{margin-top:14px;padding:14px 16px;border-radius:12px;font-weight:600}
+.year .line:first-child{border-top:0}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5em 3em;gap:12px;align-items:center;font-size:14px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.bar .t{height:6px;border-radius:3px;background:#f0f0f0;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:3px;background:var(--ink);transition:width .5s}
+.bar .v,.bar .pc{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .pc{color:var(--mut)}
+.alert{padding:12px 14px;border-radius:12px;font-size:15px;margin-top:16px}
+.a-ok{background:var(--ok2);color:#0a5c33}.a-warn{background:var(--warn2);color:#5c3c00}.a-bad{background:var(--bad2);color:#8e1c1c}
+.toast{display:flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);visibility:hidden;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .3s;z-index:50}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+.toast button{min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.toast button:hover{background:rgba(255,255,255,.12)}
+.semtabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px;border:1px solid var(--line);border-radius:12px;max-width:100%;scrollbar-width:thin}
+.semtabs button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.semtabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.semwrap{display:flex;gap:8px;align-items:center}.semwrap .semtabs{flex:1}#semAdd{flex:none}
+.semmgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:14px 0 18px}
+.semmgr label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.danger{color:var(--bad)!important;border-color:#f3c4c4!important}
+.danger:hover{background:var(--bad2)!important}
+.confirm{border:1px solid #f3c4c4;background:var(--bad2);border-radius:12px;padding:14px 16px;margin-bottom:18px;color:#8e1c1c}
+.confirm .acts{border:0;padding:0;margin-top:12px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:var(--blue);flex:none;box-shadow:none}
+.semrow{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+.semrow:first-child{border-top:0}
+.semrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.semrow b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;min-height:140px;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;color:var(--ink)}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;align-items:start}
+.modes{display:grid;gap:8px;margin-top:14px}
+.modes label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.modes label small{display:block;color:var(--mut);font-size:13px}
+.sumlist{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.nudge{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:18px;font-size:14px;color:#5c3c00;background:var(--warn2);border-radius:12px;padding:10px 14px}
+/* guide, faq, aides */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:40px}
+.cols ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.cols li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;color:#333}
+.cols li::before{content:counter(s);font-weight:800;color:var(--blue)}
+.faq{margin-top:32px;max-width:860px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details>div{padding:0 0 20px;color:var(--mut);max-width:70ch}
+.aides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:36px}
+.aide{background:#fff;padding:24px}
+.aide p{color:var(--mut);font-size:15px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--mut)}
+footer details{border:0;margin-top:10px}
+footer summary{font-size:14px;padding:12px 40px 12px 0;color:var(--ink)}
+footer details>div p+p{margin-top:6px}
+@media(max-width:920px){.hero .wrap,.tool,.cols,.sol,.cols2,.simin{grid-template-columns:minmax(0,1fr)}.side{position:static}.aides{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}}
+@media(max-width:600px){.simin{padding:18px}.simrow .sc{grid-template-columns:minmax(0,1fr) 80px}.semmgr{grid-template-columns:minmax(0,1fr)}.views{display:flex}.views button{flex:1;padding:0 6px;font-size:13.5px;white-space:nowrap}.form{grid-template-columns:minmax(0,1fr) 140px}.donut{grid-template-columns:minmax(0,1fr);justify-items:center}.donut .legend{width:100%}.perso{grid-template-columns:repeat(3,minmax(0,1fr))}.rule select{width:100%}.panel,.box{padding:20px}.rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.rm>[data-f=n]{grid-column:1/3;grid-row:1}.rm>.x{grid-column:3;grid-row:1}.rm>.mcell{grid-column:1;grid-row:2}.rm>[data-f=c]{grid-column:2;grid-row:2}.rm>.tog{grid-column:3;grid-row:2}.mg{align-items:flex-start;padding-left:4px}.evh{display:none}.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.ev>[data-f=lib]{grid-column:1/4;grid-row:1}.ev>.x{grid-column:4;grid-row:1}.ev>[data-f=a]{grid-column:1;grid-row:2}.ev>[data-f=sur]{grid-column:2;grid-row:2}.ev>[data-f=p]{grid-column:3;grid-row:2}.need3{grid-template-columns:minmax(0,1fr)}.ev input,.ev select{padding-left:8px;padding-right:6px}.ev select{font-size:16px}.thead.rm{display:none}.mobhint{display:block!important}.rb{grid-template-columns:minmax(0,1fr) 96px 40px}.rd{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;padding-bottom:10px;border-bottom:1px solid var(--line)}.rd>[data-f=n]{grid-column:1/3;grid-row:1}.rd>.x{grid-column:3;grid-row:1}.rd>select{grid-column:1;grid-row:2}.rd>[data-f=v]{grid-column:2;grid-row:2}.ideal{grid-template-columns:minmax(0,1fr)}
+ .x{width:40px}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) 4.5em}.bar .pc{display:none}.aides{grid-template-columns:minmax(0,1fr)}.stats b{font-size:24px}.tabs{display:flex}.tab{flex:1}}
+@media(prefers-reduced-motion:reduce){.smk .fill,.smk .m{transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="#accueil">Ligne Étudiante<span>.</span></a>
+ <nav aria-label="Navigation"><a href="#moyenne">Moyenne</a><a href="#budget">Budget</a><a href="#guide">Mode d'emploi</a><a href="#faq">FAQ</a><a href="#aides">Aides</a><a href="#donnees">Mes données</a></nav>
+</div></header>
+<div class="netbar" id="netBar" role="status" hidden>Tu es hors ligne : tout fonctionne, tes données restent sur ton appareil.</div>
+
+<main>
+<section class="band hero" id="accueil"><div class="wrap">
+ <div>
+  <p class="kicker">Gratuit · sans inscription · données privées</p>
+  <h1 style="margin-top:18px">Sache exactement où tu en es.</h1>
+  <p class="lead">Ta moyenne par semestre et sur l'année, la note qu'il te faut au prochain partiel et ton reste à vivre du mois, calculés pendant que tu tapes.</p>
+  <div class="btns"><a class="btn p" href="#moyenne">Calculer ma moyenne</a><a class="btn" href="#budget">Faire mon budget</a></div>
+  <div class="stats"><div><b>2</b><span>outils en un</span></div><div><b>0 €</b><span>pour toujours</span></div><div><b>0</b><span>donnée envoyée</span></div></div>
+ </div>
+ <div class="panel" aria-live="polite">
+  <p class="label">Ma moyenne annuelle</p>
+  <div class="sum-top"><div class="huge" id="hAvg">–</div><span class="badge" id="hTag"></span></div>
+  <div class="track"><i id="hTrack"></i><b></b></div>
+  <div class="scale"><span>0</span><span>10</span><span>20</span></div>
+  <div class="lines">
+   <div id="hSems"></div>
+   <div class="line"><span>Reste à vivre ce mois-ci</span><span id="hRest">–</span></div>
+   <div class="line"><span>Je peux dépenser par jour</span><span id="hDay">–</span></div>
+  </div>
+  <p class="note">Aperçu en direct de tes outils ci-dessous (exemple pré-rempli).</p>
+  <div class="inst" data-instbox hidden><button class="ghost" type="button" data-install style="min-height:44px">Installer l'application</button><span class="mut" style="font-size:13px">Gratuit, fonctionne hors ligne.</span></div>
+  <div class="ioshelp" data-ioshelp hidden><span>Pour l'installer sur ton iPhone : touche le bouton <strong>Partager</strong> <svg class="ios-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> de Safari, puis <strong>« Sur l'écran d'accueil »</strong>.</span><button class="x" type="button" data-iosdismiss aria-label="Masquer cette aide">×</button></div>
+ </div>
+</div></section>
+
+<section class="band" id="outils" style="background:#fafafa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <span id="moyenne"></span><span id="budget"></span>
+ <h2>Tes outils</h2>
+ <p class="lead">Choisis un outil, remplace l'exemple par tes chiffres : tout se recalcule instantanément et reste enregistré sur ton appareil.</p>
+ <div class="nudge" id="saveNudge" hidden></div>
+ <div class="tabs" role="tablist" aria-label="Outils">
+  <button class="tab" role="tab" id="tabM" aria-controls="panM" aria-selected="true" type="button">Moyenne</button>
+  <button class="tab" role="tab" id="tabB" aria-controls="panB" aria-selected="false" type="button">Budget</button>
+ </div>
+
+ <!-- MOYENNE -->
+ <div id="panM" role="tabpanel" aria-labelledby="tabM">
+  <div class="tool">
+   <div class="box" style="background:#fff">
+    <h3 style="margin-bottom:12px">Mes notes</h3>
+    <div class="semwrap"><div class="semtabs" id="semTabs" role="group" aria-label="Semestres"></div><button type="button" class="ghost" id="semAdd" style="min-height:48px;color:var(--blue)">+ Semestre</button></div>
+    <div class="semmgr">
+     <label for="semNom">Nom du semestre<input id="semNom" maxlength="40" autocomplete="off"></label>
+     <button class="ghost danger" id="semDel" type="button" style="min-height:46px">Supprimer ce semestre</button>
+    </div>
+    <div class="confirm" id="semConfirm" hidden role="alert"><p id="semConfirmTxt"></p><div class="acts"><button class="ghost danger" id="semDelYes" type="button">Oui, supprimer</button><button class="ghost" id="semDelNo" type="button">Annuler</button></div></div>
+    <p class="tip">Une ligne par matière. Touche la flèche pour détailler ses évaluations (CC, partiel, oral…) avec leur poids. Laisse une note vide si tu n'as pas encore le résultat : elle ne sera pas comptée.</p>
+    <p class="mobhint mut" style="display:none;font-size:14px;margin-bottom:12px">Sur chaque matière : son nom, puis la note /20 (à gauche) et le coefficient (à droite). La flèche ouvre le détail des évaluations (CC, partiel…).</p>
+    <div class="thead rm"><span>Matière</span><span>Note /20</span><span>Coef.</span><span></span><span></span></div>
+    <datalist id="evSug"><option value="CC"></option><option value="Partiel"></option><option value="Oral"></option><option value="TD"></option><option value="Projet"></option><option value="Rattrapage"></option></datalist>
+    <div class="rows" id="mRows"></div>
+    <button class="add" id="mAdd" type="button">+ Ajouter une matière</button>
+    <div class="acts"><button class="ghost simbtn" data-simopen="1" type="button">Et si ? Simuler mes notes</button><button class="ghost" id="mCopy" type="button">Copier le résumé</button><button class="ghost" id="mEx" type="button">Remettre l'exemple</button><button class="ghost" id="mReset" type="button">Vider ce semestre</button></div>
+   </div>
+   <div class="side">
+    <div class="box" style="background:#fff">
+     <p class="label" id="mLabel">Moyenne du semestre</p>
+     <div class="sum-top"><div class="huge" id="mAvg">–</div><span class="badge" id="mTag"></span></div>
+     <div class="track"><i id="mTrack"></i><b title="Seuil de 10/20"></b></div>
+     <div class="scale"><span>0</span><span>10</span><span>20</span></div>
+     <div class="grid2">
+      <div><small>Matières comptées</small><strong id="mCount">–</strong></div>
+      <div><small>Total des coefficients</small><strong id="mCoef">–</strong></div>
+      <div><small>Meilleure note</small><strong id="mBest">–</strong></div>
+      <div><small>À travailler</small><strong id="mWorst">–</strong></div>
+     </div>
+     <button class="ghost simbtn" data-simopen="1" type="button" style="margin-top:16px;width:100%;min-height:46px">Et si ? Tester mes prochaines notes</button>
+    </div>
+    <div class="box year" style="background:#fff">
+     <h3>Mes semestres</h3>
+     <p class="mut" style="font-size:14px;margin:6px 0 10px">Coche les semestres qui comptent dans ta moyenne annuelle (par défaut, les deux derniers).</p>
+     <div id="semList"></div>
+     <div class="line"><span style="font-weight:700">Moyenne annuelle</span><span id="yAvg" style="color:var(--blue)">–</span></div>
+     <div class="line"><span>Moyenne générale (tous les semestres)</span><span id="yAll">–</span></div>
+    </div>
+    <div class="box" style="background:#fff">
+     <h3>Note à viser</h3>
+     <div class="need3">
+      <label for="nEv" class="full">Prochaine évaluation<select id="nEv"></select></label>
+      <label for="nTarget">Moyenne visée du semestre<input type="number" id="nTarget" inputmode="decimal" min="0" max="20" step="0.5" value="12"></label>
+      <label for="nCoef" id="nCoefL">Coef. de la nouvelle note<input type="number" id="nCoef" inputmode="decimal" min="0.5" step="0.5" value="2"></label>
+     </div>
+     <p class="needres" id="nRes"></p>
+    </div>
+   </div>
+  </div>
+
+  <!-- SIMULATEUR -->
+  <div class="simbox" id="simBox" hidden>
+   <div class="simban" role="status"><span>Mode simulation : tes vraies notes ne sont pas modifiées.</span><button class="ghost" id="simClose" type="button">Fermer le simulateur</button></div>
+   <div class="simin">
+    <div>
+     <h3>Et si j'avais… ?</h3>
+     <p class="mut" style="font-size:15px;margin-top:6px">Déplace les curseurs pour tester tes prochaines notes en <strong id="simSem" style="color:var(--ink)"></strong>. Tout se recalcule en direct.</p>
+     <label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;cursor:pointer"><input type="checkbox" id="simAll"><span>Simuler aussi mes notes déjà obtenues</span></label>
+     <div class="simglob" id="simGlobBox">
+      <div class="sh" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><label for="simGlob" style="font-weight:600">Toutes mes notes à venir</label><span class="sv" id="simGlobV" style="font-size:22px;font-weight:800">–</span></div>
+      <input type="range" id="simGlob" min="0" max="20" step="0.5" value="10" aria-describedby="simGlobHelp">
+      <p class="note" id="simGlobHelp" style="margin-top:2px">Règle d'un coup toutes les évaluations sans note (sur 20, converti selon chaque barème).</p>
+     </div>
+     <div class="scen"><button class="ghost" type="button" data-scen="prudent">Scénario prudent</button><button class="ghost" type="button" data-scen="realiste">Scénario réaliste</button><button class="ghost" type="button" data-scen="ambitieux">Scénario ambitieux</button><button class="ghost" type="button" id="simReset">Réinitialiser</button></div>
+     <div id="simRows"></div>
+    </div>
+    <div aria-live="polite">
+     <p class="label">Moyenne simulée</p>
+     <div class="sum-top"><div class="huge" id="simAvg">–</div><span class="delta" id="simDelta" hidden></span><span class="badge" id="simTag" hidden></span></div>
+     <div class="smk" aria-hidden="true"><div class="fill" id="simFill"></div><div class="m" id="simMkCur" style="background:#111"></div><div class="m" id="simMkSim" style="background:var(--blue)"></div><div class="m" style="left:50%;background:#b5b5b5"></div></div>
+     <div class="smleg"><span><i style="background:#111"></i>Actuelle <b id="simCurV" style="color:var(--ink)"></b></span><span><i style="background:var(--blue)"></i>Simulée</span><span><i style="background:#b5b5b5"></i>10/20</span></div>
+     <p class="synth" id="simSynth"></p>
+     <div class="lines" style="margin-top:8px">
+      <div class="line"><span>Moyenne annuelle simulée</span><span id="simYear">–</span></div>
+      <div class="line"><span>Moyenne générale simulée</span><span id="simAllAvg">–</span></div>
+     </div>
+     <h3 style="margin-top:22px">Note minimale partout</h3>
+     <p class="mut" style="font-size:14px;margin-top:4px">La même note à toutes tes évaluations à venir suffit pour…</p>
+     <div class="thr" id="simThr"></div>
+     <h3 style="margin-top:22px">Par matière</h3>
+     <div id="simMats" style="margin-top:6px"></div>
+     <div class="confirm" id="simConfirm" hidden style="margin:18px 0 0;background:var(--blue2);border-color:#c8d3ff;color:#1a3fe0"><p id="simConfirmTxt"></p><div class="acts"><button class="btn p" id="simApplyYes" type="button" style="min-height:44px">Oui, appliquer</button><button class="ghost" id="simApplyNo" type="button">Annuler</button></div></div>
+     <div class="acts"><button class="btn p" id="simApply" type="button" style="min-height:44px">Appliquer ces notes</button><button class="ghost" id="simCopy" type="button">Copier ce scénario</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- BUDGET -->
+ <div id="panB" role="tabpanel" aria-labelledby="tabB" hidden>
+  <div class="seg views" role="group" aria-label="Vue du budget"><button type="button" data-bv="plan" aria-pressed="true">Mon budget</button><button type="button" data-bv="suivi" aria-pressed="false">Suivi du mois</button><button type="button" data-bv="obj" aria-pressed="false">Mes objectifs</button></div>
+  <div id="bvPlan">
+  <div class="tool">
+   <div class="box" style="background:#fff">
+    <p class="tip">Tous les montants sont <strong>par mois</strong>, en euros. Pour une dépense annuelle (assurance, inscription), divise-la par 12.</p>
+    <h3>Ce que je reçois</h3>
+    <div class="rows" id="rRows" style="margin-top:12px"></div>
+    <button class="add" id="rAdd" type="button">+ Ajouter un revenu</button>
+    <h3 style="margin-top:30px">Ce que je dépense</h3>
+    <p class="mut" style="font-size:14px;margin-top:6px">Classe chaque dépense : <strong style="color:var(--ink)">Essentiel</strong> (loyer, courses, transport…) ou <strong style="color:var(--ink)">Plaisir</strong> (sorties, abonnements, shopping…).</p>
+    <div class="rows" id="dRows" style="margin-top:12px"></div>
+    <button class="add" id="dAdd" type="button">+ Ajouter une dépense</button>
+    <p class="label" style="margin-top:16px">Ajouter en un clic</p>
+    <div class="chips" id="dChips"></div>
+    <h3 style="margin-top:30px">Mon épargne</h3>
+    <div class="r rb" style="margin-top:12px"><label for="bSave" class="mut" style="font-size:15px">Je mets de côté chaque mois</label><input type="number" id="bSave" inputmode="decimal" min="0" step="5"><span></span></div>
+    <div class="acts"><button class="ghost" id="bCopy" type="button">Copier le résumé</button><button class="ghost" id="bEx" type="button">Remettre l'exemple</button><button class="ghost" id="bReset" type="button">Tout vider</button></div>
+   </div>
+   <div class="side">
+    <div class="box" style="background:#fff">
+     <p class="label">Reste à vivre ce mois-ci</p>
+     <div class="huge" id="bRest">–</div>
+     <p class="mut" id="bDay" style="margin-top:10px"></p>
+     <div class="lines">
+      <div class="line"><span>Revenus</span><span id="bIn"></span></div>
+      <div class="line"><span>Dépenses</span><span id="bOut"></span></div>
+      <div class="line"><span>Épargne prévue</span><span id="bSv"></span></div>
+      <div class="line"><span>Épargne sur 12 mois</span><span id="bYear"></span></div>
+     </div>
+     <div id="bAlert"></div>
+    </div>
+    <div class="box" style="background:#fff"><h3 style="margin-bottom:18px">Où part ton argent</h3><div class="bars" id="bBars"></div><p class="note">Le pourcentage indique la part de tes revenus.</p></div>
+   </div>
+  </div>
+  <div class="sol" id="solutions">
+   <div class="box" style="background:#fff">
+    <h3>Ma répartition</h3>
+    <div class="rule"><label for="bRule" class="mut" style="font-size:15px">Règle de répartition</label>
+     <select id="bRule"><option value="503020">50 / 30 / 20 (classique)</option><option value="602515">60 / 25 / 15 (loyer élevé)</option><option value="perso">Personnalisée</option></select></div>
+    <div class="perso" id="bPerso" hidden>
+     <label for="pB">Essentiel %<input type="number" id="pB" inputmode="numeric" min="0" max="100" step="5"></label>
+     <label for="pE">Plaisir %<input type="number" id="pE" inputmode="numeric" min="0" max="100" step="5"></label>
+     <label for="pS">Épargne %<input type="number" id="pS" inputmode="numeric" min="0" max="100" step="5"></label>
+    </div>
+    <p class="note" id="bRuleTxt"></p>
+    <div class="donut"><svg id="bDonut" viewBox="0 0 42 42" role="img" aria-label="Répartition de tes revenus"></svg><div class="legend" id="bLegend"></div></div>
+    <div class="split" id="bSplit"></div>
+    <p class="label" style="margin-top:24px">Ton budget idéal avec tes revenus</p>
+    <div class="ideal" id="bIdeal"></div>
+    <p class="note">Avec un loyer élevé, la règle 60 / 25 / 15 est déjà un très bon objectif.</p>
+   </div>
+   <div class="box" style="background:#fff">
+    <h3>Pistes pour améliorer ton budget</h3>
+    <p class="mut" style="font-size:15px;margin-top:6px">Des solutions calculées à partir de tes chiffres. Elles se mettent à jour quand tu modifies ton budget.</p>
+    <ul class="tips" id="bTips"></ul>
+   </div>
+  </div>
+  </div>
+
+  <!-- SUIVI DU MOIS -->
+  <div id="bvSuivi" hidden>
+   <div class="tool">
+    <div class="box" style="background:#fff">
+     <h3>Noter une dépense</h3>
+     <p class="mut" style="font-size:15px;margin:6px 0 16px">Note ce que tu dépenses vraiment, au fil du mois. Le site compare avec ton budget prévu.</p>
+     <form class="form" id="tForm" novalidate>
+      <label for="tN">Quoi ?<input id="tN" placeholder="Ex. Courses Lidl" autocomplete="off"></label>
+      <label for="tV">Montant €<input id="tV" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></label>
+      <label for="tT">Type<select id="tT"><option value="b">Essentiel</option><option value="e">Plaisir</option></select></label>
+      <label for="tD">Date<input id="tD" type="date"></label>
+      <button class="btn p full" type="submit">Ajouter la dépense</button>
+     </form>
+     <p class="note" id="tErr" role="alert"></p>
+     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:22px"><h3 id="tMonth">Ce mois-ci</h3><span class="mut" id="tCount" style="font-size:14px"></span></div>
+     <div id="tList"></div>
+     <div class="acts"><button class="ghost" id="tFixed" type="button">Ajouter mes dépenses essentielles prévues</button><button class="ghost" id="tClear" type="button">Vider ce mois</button></div>
+     <p class="note">« Ajouter mes dépenses essentielles prévues » reprend en un clic ton loyer, tes courses… de l'onglet « Mon budget ».</p>
+    </div>
+    <div class="side">
+     <div class="box" style="background:#fff">
+      <p class="label">Je peux encore dépenser</p>
+      <div class="huge" id="fDay">–</div>
+      <p class="mut" id="fSub" style="margin-top:10px"></p>
+      <div class="track" style="margin-top:18px"><i id="fTrack"></i></div>
+      <div class="scale"><span>Dépensé</span><span id="fPct"></span></div>
+      <div class="lines">
+       <div class="line"><span>Disponible ce mois (revenus − épargne)</span><span id="fDispo"></span></div>
+       <div class="line"><span>Déjà dépensé</span><span id="fSpent"></span></div>
+       <div class="line"><span>Il me reste</span><span id="fLeft"></span></div>
+       <div class="line"><span>Dépensé cette semaine</span><span id="fWeek"></span></div>
+      </div>
+      <div id="fAlert"></div>
+     </div>
+     <div class="box" style="background:#fff">
+      <h3>Prévu ou réel ?</h3>
+      <div class="cmp" id="fCmp"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- OBJECTIFS -->
+  <div id="bvObj" hidden>
+   <div class="tool">
+    <div class="box" style="background:#fff">
+     <h3>Mes objectifs d'épargne</h3>
+     <p class="mut" style="font-size:15px;margin:6px 0 10px">Un voyage, un ordinateur, une réserve d'urgence… Indique le montant, ce que tu as déjà et la date à laquelle tu veux l'atteindre.</p>
+     <div id="gRows"></div>
+     <button class="add" id="gAdd" type="button">+ Ajouter un objectif</button>
+     <div class="chips" id="gChips"></div>
+    </div>
+    <div class="side">
+     <div class="box" style="background:#fff">
+      <p class="label">À mettre de côté chaque mois</p>
+      <div class="huge" id="gNeed">–</div>
+      <p class="mut" id="gSub" style="margin-top:10px"></p>
+      <div id="gAlert"></div>
+     </div>
+     <div class="box" style="background:#fff"><h3>Progression</h3><div id="gCards" style="margin-top:8px"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap">
+ <p class="kicker">Mode d'emploi</p>
+ <h2 style="margin-top:12px">Comment utiliser les outils</h2>
+ <div class="cols">
+  <div>
+   <h3>Calculer sa moyenne</h3>
+   <ol>
+    <li><span>Choisis le <strong>semestre</strong> en haut du tableau. Le bouton <strong>« + Semestre »</strong> en ajoute un (S3, S4…), et tu peux le renommer ou le supprimer juste en dessous.</span></li>
+    <li><span>Pour chaque matière, écris son <strong>nom</strong>, sa <strong>note sur 20</strong> et son <strong>coefficient</strong> (ou ses crédits ECTS si c'est ce qui sert de coefficient).</span></li>
+    <li><span>Plusieurs notes dans une matière (CC, partiel, oral) ? Touche la <strong>flèche</strong> de la matière, puis utilise un raccourci comme « CC 40 % + Partiel 60 % » ou « + Ajouter une évaluation ». Indique pour chacune sa note, son barème et son poids.</span></li>
+    <li><span>Note sur 10, 40 ou 100 ? Choisis le <strong>barème</strong> de l'évaluation : la conversion sur 20 est automatique.</span></li>
+    <li><span>Ta moyenne du semestre s'affiche à droite, et dans <strong>« Mes semestres »</strong>, coche ceux qui comptent dans ta moyenne annuelle.</span></li>
+    <li><span>Dans <strong>« Note à viser »</strong>, choisis une évaluation sans note (ton prochain partiel par exemple) et ta moyenne objectif : tu obtiens la note minimale à décrocher, et celle qu'il faut pour valider la matière.</span></li>
+    <li><span><strong>« Et si ? »</strong> ouvre le simulateur : déplace les curseurs de tes évaluations à venir et regarde ta moyenne, tes mentions et la validation de chaque matière changer en direct, sans toucher à tes vraies notes.</span></li>
+    <li><span><strong>« Copier le résumé »</strong> copie ton bilan pour le coller dans un message ou tes notes.</span></li>
+   </ol>
+  </div>
+  <div>
+   <h3>Faire son budget</h3>
+   <ol>
+    <li><span>Clique sur l'onglet <strong>Budget</strong>.</span></li>
+    <li><span>Dans <strong>« Ce que je reçois »</strong>, liste tes revenus du mois : parents, job, bourse, APL…</span></li>
+    <li><span>Dans <strong>« Ce que je dépense »</strong>, liste tes dépenses : loyer, courses, transport, téléphone, sorties, abonnements…</span></li>
+    <li><span>Pour les dépenses irrégulières (vêtements, cadeaux, voyages), mets une moyenne par mois.</span></li>
+    <li><span>Indique ce que tu veux <strong>épargner</strong> : la somme est mise de côté avant le calcul.</span></li>
+    <li><span>Lis ton <strong>reste à vivre</strong> et son équivalent par jour, puis repère tes plus grosses dépenses.</span></li>
+    <li><span>Classe chaque dépense en <strong>Essentiel</strong> ou <strong>Plaisir</strong>, choisis ta <strong>règle de répartition</strong>, puis lis les <strong>pistes</strong> proposées.</span></li>
+    <li><span>Dans <strong>« Suivi du mois »</strong>, note tes vraies dépenses : le site te dit combien tu peux encore dépenser par jour jusqu'à la fin du mois.</span></li>
+    <li><span>Dans <strong>« Mes objectifs »</strong>, ajoute ce que tu veux t'offrir ou mettre de côté : tu vois combien épargner chaque mois et ta progression.</span></li>
+    <li><span>Refais le point chaque début de mois : tes chiffres sont gardés d'une visite à l'autre.</span></li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+ <p class="kicker">FAQ</p>
+ <h2 style="margin-top:12px">Questions fréquentes</h2>
+ <div class="faq">
+  <details><summary>Comment est calculée ma moyenne de semestre ?</summary><div><p>On calcule d'abord la note de chaque matière à partir de ses évaluations, puis une moyenne pondérée par les coefficients des matières : chaque note est multipliée par son coefficient, on additionne, puis on divise par la somme des coefficients. Exemple : 12 (coef. 3) et 15 (coef. 1) donnent (36 + 15) ÷ 4 = 12,75.</p></div></details>
+  <details><summary>Et ma moyenne annuelle ?</summary><div><p>C'est la moyenne des semestres que tu coches dans « Mes semestres » (par défaut les deux derniers), par exemple (S3 + S4) ÷ 2. C'est la règle la plus courante en licence, mais certaines formations pondèrent autrement : vérifie ton règlement des études. La moyenne générale, elle, prend en compte tous tes semestres.</p></div></details>
+  <details><summary>Comment fonctionnent les évaluations, les poids et les barèmes ?</summary><div><p>Chaque matière peut contenir plusieurs évaluations. Sa note est la moyenne pondérée de ses évaluations notées. Exemple : CC 12/20 à 40 % et partiel 15/20 à 60 % donnent 12 × 0,4 + 15 × 0,6 = <strong>13,80/20</strong>.</p><p>Tu peux exprimer les poids en % (le total doit faire 100 %) ou en coefficients (par exemple 1 et 2). Une note sur 10, 40 ou 100 est convertie automatiquement sur 20. Tant qu'une évaluation n'a pas de note, la note de la matière est marquée « provisoire ».</p><p>Option rattrapage : si tu la coches, une évaluation nommée « Rattrapage » remplace la note finale de la matière quand elle est meilleure.</p></div></details>
+  <details><summary>Comment est calculée la note à viser ?</summary><div><p>Le site cherche la note à obtenir à l'évaluation choisie pour que la moyenne du semestre atteigne ton objectif, en tenant compte de son poids dans la matière et du coefficient de la matière. Il calcule aussi la note qu'il faut pour que la matière atteigne 10/20. Au-delà du barème, l'objectif n'est pas atteignable avec cette seule évaluation ; en dessous de 0, il est déjà assuré.</p></div></details>
+  <details><summary>C'est quoi la règle 50 / 30 / 20 ?</summary><div><p>Une méthode simple pour répartir ses revenus : environ 50 % pour l'essentiel (logement, courses, transport), 30 % pour les plaisirs (sorties, abonnements, shopping) et 20 % pour l'épargne. C'est un repère, pas une obligation : avec un loyer élevé, 60 / 25 / 15 est déjà très bien. Tu peux choisir ta règle, ou créer la tienne, dans « Ma répartition ».</p></div></details>
+  <details><summary>Comment fonctionne « Je peux encore dépenser » ?</summary><div><p>On part de ce qui est disponible ce mois-ci (tes revenus moins ton épargne prévue), on retire ce que tu as déjà noté dans le suivi, puis on divise par le nombre de jours restants jusqu'à la fin du mois, aujourd'hui compris.</p></div></details>
+  <details><summary>Comment est calculé un objectif d'épargne ?</summary><div><p>Montant restant à épargner (objectif moins ce que tu as déjà) divisé par le nombre de mois jusqu'à la date choisie. Le site compare ensuite le total de tes objectifs avec l'épargne prévue dans ton budget.</p></div></details>
+  <details><summary>À quoi sert le simulateur « Et si ? » ?</summary><div><p>Il te permet de tester des notes que tu n'as pas encore, sans modifier tes vraies notes. Exemple : en Statistiques tu as 9,5 au CC (40 %) et ton partiel (60 %) n'a pas encore de note. Si tu mets le curseur du partiel à 12, la matière passe à 11,00/20 (9,5 × 0,4 + 12 × 0,6) et tu vois aussitôt l'effet sur ta moyenne du semestre et ta moyenne annuelle.</p><p>Les scénarios prudent (10 partout), réaliste (ta moyenne actuelle dans chaque matière) et ambitieux (15 partout) donnent un aperçu rapide. « Appliquer ces notes » recopie les notes simulées dans tes vraies notes, après confirmation.</p></div></details>
+  <details><summary>Pourquoi mon résultat diffère de celui de mon université ?</summary><div><p>Chaque formation a ses règles : compensation, notes éliminatoires, bonus, arrondis, rattrapages… Ce calculateur donne une estimation fiable de la moyenne pondérée, mais seul ton relevé officiel fait foi.</p></div></details>
+  <details><summary>Mes données sont-elles envoyées quelque part ?</summary><div><p>Non. Rien n'est envoyé sur Internet : tes notes et tes montants restent dans ton navigateur, sur ton appareil. Si tu vides les données du navigateur ou utilises la navigation privée, ils disparaissent : pense à les exporter régulièrement depuis « Mes données ».</p></div></details>
+  <details><summary>Comment passer mes données de mon téléphone à mon ordinateur ?</summary><div><p>Sur ton téléphone, va dans « Mes données » et touche « Exporter mes données » : un fichier .json est créé. Envoie-le-toi (par e-mail, messagerie ou ton espace de stockage en ligne), puis ouvre le site sur ton ordinateur, va dans « Mes données » et choisis « Importer une sauvegarde ».</p><p>Si le téléchargement ne marche pas sur ton téléphone, utilise « Copier mes données », colle le texte dans un message pour toi-même, puis sur l'ordinateur colle-le dans « Coller des données ».</p></div></details>
+  <details><summary>Comment l'avoir sur mon téléphone comme une application ?</summary><div><p>Sur Android, ou sur ordinateur avec Chrome ou Edge : touche le bouton « Installer l'application » (en haut de la page ou dans « Mes données »). S'il n'apparaît pas, ouvre le menu du navigateur (trois points), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p><p>Sur iPhone ou iPad : ouvre le site dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».</p><p>Une fois installée, l'application fonctionne même sans connexion, et tes données sont les mêmes que sur le site dans ce navigateur. Quand une nouvelle version est disponible, un message te propose de la mettre à jour.</p></div></details>
+  <details><summary>C'est vraiment gratuit ?</summary><div><p>Oui, entièrement, sans inscription et sans publicité.</p></div></details>
+ </div>
+</div></section>
+
+<section class="band" id="aides" style="background:#fafafa;border-top:1px solid var(--line)"><div class="wrap">
+ <p class="kicker">Aides</p>
+ <h2 style="margin-top:12px">Aides à vérifier pour ton budget</h2>
+ <p class="lead">Beaucoup d'étudiants passent à côté d'aides auxquelles ils ont droit. Les conditions changent : vérifie toujours sur le site officiel.</p>
+ <div class="aides">
+  <div class="aide"><h3>Aide au logement (APL)</h3><p>Versée par la CAF pour t'aider à payer ton loyer. Simulation sur caf.fr.</p></div>
+  <div class="aide"><h3>Bourse sur critères sociaux</h3><p>Demande chaque année via le dossier social étudiant, sur messervices.etudiant.gouv.fr.</p></div>
+  <div class="aide"><h3>Restaurants du Crous</h3><p>Des repas complets à petit prix dans les restaurants universitaires.</p></div>
+  <div class="aide"><h3>Garantie Visale</h3><p>Un garant gratuit pour ton logement, proposé par Action Logement sur visale.fr.</p></div>
+  <div class="aide"><h3>Tarifs jeunes et étudiants</h3><p>Transports, train, cinéma, musées : demande toujours la réduction étudiante.</p></div>
+  <div class="aide"><h3>Aides locales</h3><p>Ta ville, ta région et le service social de ton université proposent souvent des aides ponctuelles.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="donnees"><div class="wrap">
+ <p class="kicker">Mes données</p>
+ <h2 style="margin-top:12px">Sauvegarder et transférer mes données</h2>
+ <p class="lead">Tes notes, ton budget, ton suivi et tes objectifs sont enregistrés uniquement dans ce navigateur. Exporte-les dans un fichier pour les garder en sécurité ou les retrouver sur un autre appareil.</p>
+ <p class="alert a-warn" id="dReminder" hidden></p>
+ <div class="cols2">
+  <div class="box">
+   <h3>Exporter</h3>
+   <p class="mut" id="dLast" style="font-size:15px;margin-top:6px"></p>
+   <div class="btns" style="margin-top:18px"><button class="btn p" id="dExport" type="button">Exporter mes données</button><button class="btn" id="dCopy" type="button">Copier mes données</button></div>
+   <p class="note">L'export télécharge un fichier <strong>.json</strong> sur ton appareil. Si le téléchargement ne marche pas (certains téléphones), utilise « Copier mes données » et colle le texte où tu veux.</p>
+  </div>
+  <div class="box">
+   <h3>Importer</h3>
+   <p class="mut" style="font-size:15px;margin-top:6px">Récupère une sauvegarde faite sur cet appareil ou un autre. Tu verras un récapitulatif avant de valider.</p>
+   <div class="btns" style="margin-top:18px"><button class="btn" id="dPick" type="button">Importer une sauvegarde</button></div>
+   <input type="file" id="dFile" class="vh" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+   <details style="border:0;margin-top:10px"><summary style="font-size:15px;padding:12px 40px 12px 0">Coller des données</summary><div style="padding:0">
+    <label for="dPaste" class="vh">Données à coller</label><textarea id="dPaste" placeholder="Colle ici le texte copié avec « Copier mes données »"></textarea>
+    <button class="ghost" id="dPasteGo" type="button" style="margin-top:10px">Vérifier ces données</button>
+   </div></details>
+   <p class="alert a-bad" id="dErr" role="alert" hidden></p>
+   <div id="dPrev" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+    <h3>Récapitulatif de la sauvegarde</h3>
+    <ul class="sumlist" id="dSum"></ul>
+    <div class="modes" role="radiogroup" aria-label="Mode d'import">
+     <label><input type="radio" name="imode" value="replace" checked><span><strong>Remplacer mes données</strong><small>Tout ce qui est sur cet appareil est remplacé par la sauvegarde.</small></span></label>
+     <label><input type="radio" name="imode" value="merge"><span><strong>Fusionner</strong><small>Ajoute les semestres, mois de suivi et objectifs absents, sans rien écraser.</small></span></label>
+    </div>
+    <div class="acts" style="border:0;padding-top:0"><button class="btn p" id="dImpYes" type="button">Importer</button><button class="ghost" id="dImpNo" type="button">Annuler</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="box" style="margin-top:24px" id="appBox">
+  <h3>L'application sur ton téléphone</h3>
+  <p class="mut" style="font-size:15px;margin-top:6px" id="appTxt">Installe Ligne Étudiante sur ton écran d'accueil : elle s'ouvre comme une vraie application et fonctionne même sans connexion. Tes données restent les mêmes.</p>
+  <div class="inst" data-instbox hidden><button class="ghost" type="button" data-install style="min-height:44px">Installer l'application</button><span class="mut" style="font-size:13px">Gratuit, fonctionne hors ligne.</span></div>
+  <div class="ioshelp" data-ioshelp hidden><span>Pour l'installer sur ton iPhone : touche le bouton <strong>Partager</strong> <svg class="ios-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> de Safari, puis <strong>« Sur l'écran d'accueil »</strong>.</span><button class="x" type="button" data-iosdismiss aria-label="Masquer cette aide">×</button></div>
+ </div>
+ <div class="box" style="margin-top:24px">
+  <h3>Tout effacer</h3>
+  <p class="mut" style="font-size:15px;margin-top:6px">Remet le site à zéro sur cet appareil : notes, budget, suivi et objectifs. Pense à exporter avant.</p>
+  <button class="ghost danger" id="dWipe" type="button" style="margin-top:14px;min-height:46px">Tout effacer</button>
+  <div class="confirm" id="dWipeBox" hidden style="margin:14px 0 0">
+   <p>Cette action est définitive. Pour confirmer, écris <strong>EFFACER</strong> ci-dessous.</p>
+   <label for="dWipeTxt" class="vh">Confirmation</label><input id="dWipeTxt" autocomplete="off" style="margin-top:10px;background:#fff">
+   <div class="acts"><button class="ghost danger" id="dWipeYes" type="button" disabled>Effacer définitivement</button><button class="ghost" id="dWipeNo" type="button">Annuler</button></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p style="margin-bottom:10px"><a href="#donnees">Mes données (exporter / importer)</a></p>
+ <p><strong style="color:var(--ink)">Ligne Étudiante<span style="color:var(--blue)">.</span></strong> Outils gratuits pour étudiants. Les résultats sont indicatifs : seuls les documents officiels de ta formation et des organismes font foi.</p>
+ <details><summary>Mentions légales et données personnelles</summary><div>
+  <p><strong>Éditeur</strong> : site personnel édité à titre non professionnel.</p>
+  <p><strong>Hébergeur</strong> : GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
+  <p><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie. Les informations saisies sont enregistrées uniquement dans le stockage local de ton navigateur et ne sont transmises à personne. Le fichier de sauvegarde que tu exportes est créé directement sur ton appareil : il n'est envoyé nulle part, et tu restes seul responsable de l'endroit où tu le ranges.</p>
+  <p><strong>Fonctionnement hors ligne</strong> : pour que le site s'ouvre sans connexion, ton navigateur garde une copie des fichiers du site (page, icônes, polices) dans un cache local. Ce cache ne contient aucune de tes données et rien n'est envoyé.</p>
+ </div></details>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="updbar" id="updBar" role="alert" hidden><span>Nouvelle version disponible</span><button class="btn p" type="button" id="updBtn" style="min-height:40px;padding:0 16px">Mettre à jour</button><button class="x" type="button" id="updLater" aria-label="Plus tard">×</button></div>
+
+<script>
+{
+const KEY='ligne-etudiante-v3';
+const EX={
+ sem:'s1',yearAuto:true,
+ m:{s1:[{n:'Macroéconomie',a:'12.5',c:'3'},{n:'Statistiques',a:'9.5',c:'3'},{n:'Comptabilité',a:'14',c:'2'},{n:'Anglais',a:'15',c:'2'},{n:'Espagnol',a:'11',c:'2'}],
+    s2:[{n:'Économie monétaire',a:'13',c:'3'},{n:'Économie internationale',a:'11.5',c:'3'},{n:'Gestion de projet',a:'',c:'2'},{n:'Anglais',a:'14',c:'2'}]},
+ r:[{n:'Parents',v:'350'},{n:'Job étudiant',v:'300'},{n:'APL',v:'150'},{n:'Bourse',v:'0'}],
+ d:[{n:'Loyer',v:'450'},{n:'Courses',v:'150'},{n:'Transport',v:'30'},{n:'Téléphone & internet',v:'15'},{n:'Sorties',v:'40'},{n:'Abonnements',v:'15'}],
+ s:'30'
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const okState=o=>o&&typeof o==='object'&&Array.isArray(o.r)&&Array.isArray(o.d)&&(Array.isArray(o.sems)||(o.m&&Array.isArray(o.m.s1)));
+if(!okState(S))S=null;
+const SURS=['10','20','40','100'];
+function newEv(lib='Note',p='100'){return {lib,a:'',p,sur:'20'}}
+function newMat(){return {n:'',c:'1',pm:'pct',rat:false,notes:[newEv()]}}
+function normMat(m){
+ if(!m||typeof m!=='object')return newMat();
+ if(!Array.isArray(m.notes)){m.notes=[{lib:'Note',a:m.a==null?'':String(m.a),p:'100',sur:'20'}]}
+ delete m.a;
+ if(m.notes.some(e=>!e||typeof e!=='object'))m.notes=m.notes.filter(e=>e&&typeof e==='object');
+ m.notes.forEach(e=>{if(typeof e.lib!=='string')e.lib='Note';e.a=e.a==null?'':String(e.a);e.p=e.p==null?'':String(e.p);e.sur=SURS.includes(String(e.sur))?String(e.sur):'20'});
+ if(m.pm!=='coef')m.pm='pct';
+ m.rat=!!m.rat;m.open=!!m.open;
+ if(m.c==null)m.c='1';
+ return m;
+}
+function migrate(o){
+ if(!Array.isArray(o.sems)){const m=o.m||{};o.sems=[{id:'s1',nom:'Semestre 1',matieres:Array.isArray(m.s1)?m.s1:[]},{id:'s2',nom:'Semestre 2',matieres:Array.isArray(m.s2)?m.s2:[]}]}
+ delete o.m;
+ o.sems=o.sems.filter(x=>x&&typeof x==='object');
+ if(!o.sems.length)o.sems=[{id:'s1',nom:'Semestre 1',matieres:[]}];
+ o.sems.forEach((x,i)=>{if(typeof x.id!=='string'||!x.id)x.id='s'+(i+1);if(typeof x.nom!=='string')x.nom='Semestre '+(i+1);if(!Array.isArray(x.matieres))x.matieres=[];x.matieres=x.matieres.map(normMat)});
+ if(!o.sems.some(x=>x.id===o.sem))o.sem=o.sems[0].id;
+ if(!o.sim||typeof o.sim!=='object'||Array.isArray(o.sim))o.sim={};
+ if(typeof o.yearAuto!=='boolean')o.yearAuto=true;
+ if(!Array.isArray(o.yearSel))o.yearSel=[];
+ o.yearSel=o.yearSel.filter(id=>o.sems.some(x=>x.id===id));
+ if(o.yearAuto)o.yearSel=o.sems.slice(-2).map(x=>x.id);
+}
+EX.sems=[{id:'s1',nom:'Semestre 1',matieres:EX.m.s1},{id:'s2',nom:'Semestre 2',matieres:EX.m.s2}];delete EX.m;
+EX.sems.forEach(x=>{x.matieres=x.matieres.map(normMat)});
+EX.sems[0].matieres[0]=Object.assign(EX.sems[0].matieres[0],{notes:[{lib:'CC',a:'12',p:'40',sur:'20'},{lib:'Partiel',a:'13',p:'60',sur:'20'}]});
+EX.sems[0].matieres[1]=Object.assign(EX.sems[0].matieres[1],{notes:[{lib:'CC',a:'9.5',p:'40',sur:'20'},{lib:'Partiel',a:'',p:'60',sur:'20'}]});
+if(!S)S=clone(EX);
+migrate(S);
+if(!S.rule||typeof S.rule!=='object')S.rule={k:'503020',b:50,e:30,s:20};
+if(!Array.isArray(S.goals))S.goals=[{n:'Réserve d\'urgence',v:'700',a:'150',dl:''},{n:'Voyage d\'été',v:'600',a:'0',dl:''}];
+if(!S.trk||typeof S.trk!=='object')S.trk={};
+if(!['plan','suivi','obj'].includes(S.bv))S.bv='plan';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return null;const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const f2=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fc=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const tone=(el,bg,fg)=>{el.style.background=bg;el.style.color=fg};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ymOf=d=>d.slice(0,7);
+const addMonths=(n)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+for(const g of S.goals){if(!g.dl)g.dl=addMonths(g.n.startsWith('Voyage')?7:10)}
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const monthName=ym=>{const [y,m]=ym.split('-').map(Number);return (MOIS[m-1]||'')+' '+y};
+if(!S.firstUse)S.firstUse=today();
+const cur=()=>S.sems.find(x=>x.id===S.sem)||S.sems[0];
+const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const autoYear=()=>{if(S.yearAuto)S.yearSel=S.sems.slice(-2).map(x=>x.id)};
+const nextName=()=>{let mx=0;S.sems.forEach(x=>{const m=/(\d+)/.exec(x.nom||'');if(m)mx=Math.max(mx,+m[1])});return 'Semestre '+Math.max(mx+1,S.sems.length+1)};
+let tt,undoFn=null;
+const toast=(m,undo)=>{const t=$('toast');undoFn=undo||null;t.textContent='';const sp=document.createElement('span');sp.textContent=m;t.append(sp);
+ if(undo){const b=document.createElement('button');b.type='button';b.id='undoBtn';b.textContent='Annuler';t.append(b)}
+ t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('on');undoFn=null},undo?6000:2200)};
+function statusOf(a){
+ return a>=16?['Très bien','var(--ok2)','#0a5c33']:a>=14?['Bien','var(--ok2)','#0a5c33']:a>=12?['Assez bien','var(--blue2)','#1a3fe0']:a>=10?['Validé','var(--blue2)','#1a3fe0']:['Sous la moyenne','var(--bad2)','#8e1c1c'];
+}
+function setTag(el,avg){if(avg===null){el.hidden=true;return}const [t,bg,fg]=statusOf(avg);el.hidden=false;el.textContent=t;tone(el,bg,fg)}
+
+/* ---------- Moyenne ---------- */
+const isRat=e=>/rattrap/i.test(e.lib||'');
+const evVal=e=>{const a=num(e.a),sr=num(e.sur)||20;return a===null||a<0||a>sr?null:a/sr*20};
+/* note d'une matière : {g, prov, warn, W (poids connus), K (somme pondérée connue)} */
+function matGrade(m,skip=-1){
+ let W=0,K=0,missing=0,ratV=null,sumP=0,zero=0;
+ m.notes.forEach((e,j)=>{if(j===skip)return;const p=num(e.p),v=evVal(e);
+  if(m.rat&&isRat(e)){if(v!==null)ratV=ratV===null?v:Math.max(ratV,v);return}
+  if(p===null||p<=0){if(e.a!==''||p===0)zero++;return}
+  sumP+=p;if(v===null){missing++;return}W+=p;K+=p*v});
+ let g=W?K/W:null;
+ if(ratV!==null)g=g===null?ratV:Math.max(g,ratV);
+ const warn=[];
+ if(m.pm==='pct'&&m.notes.length>1&&Math.abs(sumP-100)>0.01&&sumP>0)warn.push(`Les poids font ${fc(sumP)} % au lieu de 100 % : calcul au prorata des poids indiqués.`);
+ if(zero)warn.push('Une évaluation a un poids vide ou à 0 : elle est ignorée.');
+ if(m.notes.some(e=>{const a=num(e.a),sr=num(e.sur)||20;return a!==null&&(a<0||a>sr)}))warn.push('Une note dépasse son barème : elle est ignorée.');
+ return {g,prov:g!==null&&missing>0,warn,W,K};
+}
+function stats(list){
+ let sum=0,co=0;const ok=[];let prov=false;
+ list.forEach(r=>{const c=num(r.c),G=matGrade(r);if(G.g!==null&&c!==null&&c>0){sum+=G.g*c;co+=c;ok.push({n:r.n||'Sans nom',a:G.g});if(G.prov)prov=true}});
+ return {sum,co,ok,prov,avg:co?sum/co:null};
+}
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function year(){
+ const list=S.sems.map(x=>({id:x.id,nom:x.nom||'Sans nom',avg:stats(x.matieres).avg,inY:S.yearSel.includes(x.id)}));
+ const sel=list.filter(x=>x.inY);const selAvg=sel.filter(x=>x.avg!==null).map(x=>x.avg);
+ return {list,y:mean(selAvg),all:mean(list.filter(x=>x.avg!==null).map(x=>x.avg)),complete:sel.length>0&&selAvg.length===sel.length,nSel:sel.length};
+}
+function renderSemTabs(){
+ $('semTabs').innerHTML=S.sems.map(x=>`<button type="button" data-sem="${esc(x.id)}" aria-pressed="${x.id===S.sem}">${esc(x.nom||'Sans nom')}</button>`).join('');
+ const a=$('semTabs').querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});
+ $('semDel').disabled=S.sems.length<2;$('semDel').title=S.sems.length<2?'Il doit rester au moins un semestre':'';
+}
+const simple=m=>m.notes.length<=1&&!m.open;
+function evRows(m,i){
+ const unit=m.pm==='pct'?'%':'coef.';
+ return `<div class="evs"><div class="evh"><span>Évaluation</span><span>Note</span><span>Barème</span><span>Poids (${unit})</span><span></span></div>`+
+ m.notes.map((e,j)=>`<div class="ev">
+  <input aria-label="Type d'évaluation" list="evSug" data-k="ev" data-i="${i}" data-j="${j}" data-f="lib" value="${esc(e.lib)}" placeholder="Ex. Partiel" maxlength="30">
+  <input aria-label="Note obtenue" type="number" inputmode="decimal" min="0" step="0.25" data-k="ev" data-i="${i}" data-j="${j}" data-f="a" value="${esc(e.a)}" placeholder="Note">
+  <select aria-label="Barème" data-k="ev" data-i="${i}" data-j="${j}" data-f="sur">${SURS.map(v=>`<option value="${v}"${e.sur===v?' selected':''}>/${v}</option>`).join('')}</select>
+  <input aria-label="Poids en ${m.pm==='pct'?'pourcentage':'coefficient'}" type="number" inputmode="decimal" min="0" step="${m.pm==='pct'?5:0.5}" data-k="ev" data-i="${i}" data-j="${j}" data-f="p" value="${esc(e.p)}" placeholder="${unit}">
+  <button class="x" type="button" aria-label="Supprimer cette évaluation" data-delev="${j}" data-i="${i}">×</button></div>`).join('')+
+ `<div class="evbar"><button class="ghost" type="button" data-addev="${i}">+ Ajouter une évaluation</button><button class="ghost" type="button" data-preset="40" data-i="${i}">CC 40 % + Partiel 60 %</button><button class="ghost" type="button" data-preset="50" data-i="${i}">CC 50 % + Partiel 50 %</button></div>
+ <div class="evset"><label>Poids en <select data-k="mm" data-i="${i}" data-f="pm" aria-label="Unité des poids"><option value="pct"${m.pm==='pct'?' selected':''}>%</option><option value="coef"${m.pm==='coef'?' selected':''}>coefficients</option></select></label>
+ <label><input type="checkbox" data-k="mm" data-i="${i}" data-f="rat"${m.rat?' checked':''}>Le rattrapage remplace la note finale s'il est meilleur</label></div>
+ <div class="evwarn" id="mw-${i}" hidden></div></div>`;
+}
+function renderM(){
+ renderSemTabs();$('semNom').value=cur().nom||'';$('semConfirm').hidden=true;
+ cur().matieres=cur().matieres.map(normMat);
+ $('mRows').innerHTML=cur().matieres.map((r,i)=>{const sm=simple(r),e0=r.notes[0]||newEv();
+  return `<div class="mat${r.open?' open':''}"><div class="r rm">
+  <input aria-label="Nom de la matière" data-k="m" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="Ex. Statistiques">
+  ${sm?`<input class="mcell" aria-label="Note sur ${esc(e0.sur)}" type="number" inputmode="decimal" min="0" step="0.25" data-k="m1" data-i="${i}" data-f="a" value="${esc(e0.a)}" placeholder="${e0.sur==='20'?'–':'/'+esc(e0.sur)}">`:`<div class="mcell mg" id="mg-${i}" aria-live="polite"></div>`}
+  <input aria-label="Coefficient de la matière" type="number" inputmode="decimal" min="0" step="0.5" data-k="m" data-i="${i}" data-f="c" value="${esc(r.c)}" placeholder="1">
+  <button class="tog" type="button" data-tog="${i}" aria-expanded="${r.open}" aria-label="${r.open?'Masquer':'Afficher'} les évaluations de ${esc(r.n||'cette matière')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button class="x" type="button" aria-label="Supprimer cette matière" data-del="m" data-i="${i}">×</button></div>
+  ${r.open?evRows(r,i):''}</div>`}).join('');
+ renderNeedSel();calcM();renderSim();
+}
+/* sélecteur « Prochaine évaluation » */
+function renderNeedSel(){
+ const sel=$('nEv'),prev=sel.value,opts=[];
+ cur().matieres.forEach((m,i)=>m.notes.forEach((e,j)=>{if(num(e.a)===null&&!(m.rat&&isRat(e))&&num(e.p)>0)opts.push([`${i}:${j}`,`${m.n||'Matière sans nom'} · ${e.lib||'Évaluation'}`])}));
+ sel.innerHTML=opts.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')+'<option value="new">Une nouvelle note (hors matières listées)</option>';
+ sel.value=opts.some(o=>o[0]===prev)||prev==='new'?prev:(opts[0]?opts[0][0]:'new');
+ $('nCoefL').hidden=sel.value!=='new';
+}
+function calcM(){
+ const mats=cur().matieres,{sum,co,ok,avg,prov}=stats(mats);const sn=cur().nom||'ce semestre';
+ mats.forEach((m,i)=>{const G=matGrade(m),cell=$('mg-'+i);
+  if(cell)cell.innerHTML=G.g===null?'<span class="mut">–</span>':`${esc(f2(G.g))}${G.prov?'<small>provisoire</small>':''}`;
+  const w=$('mw-'+i);if(w){w.hidden=!G.warn.length;w.textContent=G.warn.join(' ')}
+  m.notes.forEach((e,j)=>{const el=document.querySelector(`#mRows input[data-k="ev"][data-i="${i}"][data-j="${j}"][data-f="a"]`)||(j===0?document.querySelector(`#mRows input[data-k="m1"][data-i="${i}"]`):null);
+   if(el){const a=num(el.value),sr=num(e.sur)||20;el.classList.toggle('err',a!==null&&(a<0||a>sr))}})});
+ $('mLabel').textContent='Moyenne · '+sn;
+ $('mAvg').innerHTML=avg===null?'–':`${f2(avg)}<small>/20${prov?' · provisoire':''}</small>`;
+ setTag($('mTag'),avg);
+ $('mTrack').style.width=avg===null?'0':Math.min(100,avg*5)+'%';
+ $('mCount').textContent=ok.length||'–';$('mCoef').textContent=co?fc(co):'–';
+ if(ok.length){const s=[...ok].sort((x,y)=>y.a-x.a);$('mBest').textContent=`${s[0].n} · ${fc(s[0].a)}`;$('mWorst').textContent=`${s[s.length-1].n} · ${fc(s[s.length-1].a)}`;$('mBest').title=$('mBest').textContent;$('mWorst').title=$('mWorst').textContent}
+ else{$('mBest').textContent='–';$('mWorst').textContent='–'}
+ const Y=year();
+ $('semList').innerHTML=Y.list.map(x=>`<label class="semrow"><input type="checkbox" data-ysel="${esc(x.id)}"${x.inY?' checked':''}><span>${esc(x.nom)}</span><b>${x.avg===null?'<span class="mut" style="font-weight:500">pas de notes</span>':esc(f2(x.avg))+'/20'}</b></label>`).join('');
+ $('yAvg').textContent=Y.y===null?(Y.nSel?'–':'aucun semestre coché'):f2(Y.y)+'/20'+(Y.complete?'':' (provisoire)');
+ $('yAll').textContent=Y.all===null?'–':f2(Y.all)+'/20';
+ needCalc(mats,sn);
+ calcSim();
+ hero();
+}
+
+/* ---------- Simulateur « Et si ? » ---------- */
+let simOpen=false;
+const simOf=()=>{let x=S.sim[S.sem];if(!x||typeof x!=='object'){x=S.sim[S.sem]={all:false,v:{}}}if(!x.v||typeof x.v!=='object')x.v={};x.all=!!x.all;return x};
+const r05=x=>Math.round(x*2)/2;
+/* évaluations simulables du semestre affiché */
+function simTargets(){
+ const sm=simOf(),out=[];
+ cur().matieres.forEach((m,i)=>m.notes.forEach((e,j)=>{
+  const has=evVal(e)!==null,counts=num(e.p)>0||(m.rat&&isRat(e));
+  if(!counts)return;if(has&&!sm.all)return;
+  out.push({i,j,key:i+':'+j,m,e,has,sr:num(e.sur)||20,rat:m.rat&&isRat(e)})}));
+ return out;
+}
+/* copie des matières avec les notes simulées */
+function simMats(over){
+ const sm=simOf(),T=new Set(simTargets().map(t=>t.key));
+ return cur().matieres.map((m,i)=>({...m,notes:m.notes.map((e,j)=>{const k=i+':'+j;
+  if(over&&over.has(k))return {...e,a:String(over.get(k)*(num(e.sur)||20)/20)};
+  if(T.has(k)&&sm.v[k]!==undefined&&sm.v[k]!=='')return {...e,a:String(sm.v[k])};return e})}));
+}
+function simYear(avg){
+ const list=S.sems.map(x=>({inY:S.yearSel.includes(x.id),avg:x.id===S.sem?avg:stats(x.matieres).avg}));
+ return {y:mean(list.filter(x=>x.inY&&x.avg!==null).map(x=>x.avg)),all:mean(list.filter(x=>x.avg!==null).map(x=>x.avg))};
+}
+function mention(a){return a>=16?'Très bien':a>=14?'Bien':a>=12?'Assez bien':''}
+function renderSim(){
+ $('simBox').hidden=!simOpen;if(!simOpen)return;
+ const sm=simOf(),T=simTargets();
+ $('simSem').textContent=cur().nom||'ce semestre';$('simAll').checked=sm.all;
+ const upcoming=T.filter(t=>!t.has&&!t.rat).length;$('simGlobBox').hidden=!upcoming;
+ $('simRows').innerHTML=T.length?T.map(t=>{const v=sm.v[t.key],set=v!==undefined&&v!=='',val=set?num(v):(t.has?num(t.e.a):r05(t.sr/2));
+  return `<div class="simrow${set?'':' unset'}" data-srow="${t.key}"><div class="sh"><span class="sn">${esc(t.m.n||'Matière sans nom')} · ${esc(t.e.lib||'Évaluation')}<small>${t.has?'Note actuelle : '+esc(fc(num(t.e.a)))+'/'+t.sr:'Pas encore de note'}${t.rat?' · rattrapage':''}</small></span><span class="sv" id="sv-${t.key.replace(':','-')}">${set?esc(fc(val)):'–'}<small>/${t.sr}</small></span></div>
+  <div class="sc"><input type="range" min="0" max="${t.sr}" step="0.5" value="${val}" data-sim="${t.key}" aria-label="Note simulée : ${esc(t.m.n||'matière')}, ${esc(t.e.lib||'évaluation')}, sur ${t.sr}"><input type="number" inputmode="decimal" min="0" max="${t.sr}" step="0.5" value="${set?esc(v):''}" placeholder="–" data-simn="${t.key}" aria-label="Note simulée exacte, sur ${t.sr}"></div></div>`}).join('')
+  :`<div class="empty">${cur().matieres.length?'Toutes tes notes de ce semestre sont déjà connues. Coche « Simuler aussi mes notes déjà obtenues » pour les faire varier.':'Ajoute d\'abord des matières et des évaluations à ce semestre.'}</div>`;
+ calcSim();
+}
+function calcSim(){
+ if(!simOpen)return;
+ const real=stats(cur().matieres),M=simMats(),st=stats(M),sm=simOf(),sn=cur().nom||'ce semestre',a=st.avg,c=real.avg;
+ $('simAvg').innerHTML=a===null?'–':`${esc(f2(a))}<small>/20</small>`;
+ const d=$('simDelta');if(a!==null&&c!==null){const dv=a-c;d.hidden=false;d.textContent=(dv>0?'+':dv<0?'−':'±')+f2(Math.abs(dv));tone(d,dv>0.005?'var(--ok2)':dv<-0.005?'var(--bad2)':'var(--soft)',dv>0.005?'#0a5c33':dv<-0.005?'#8e1c1c':'var(--ink)')}else d.hidden=true;
+ setTag($('simTag'),a);
+ $('simFill').style.width=a===null?'0':Math.min(100,a*5)+'%';
+ $('simMkSim').style.left=a===null?'0':Math.min(100,a*5)+'%';$('simMkSim').style.opacity=a===null?0:1;
+ $('simMkCur').style.left=c===null?'0':Math.min(100,c*5)+'%';$('simMkCur').style.opacity=c===null?0:1;
+ $('simCurV').textContent=c===null?'–':f2(c);
+ const ko=M.filter(m=>{const g=matGrade(m).g;return g!==null&&g<10&&num(m.c)>0}).length,syn=$('simSynth');
+ const nSet=Object.keys(sm.v).filter(k=>sm.v[k]!==''&&simTargets().some(t=>t.key===k)).length;
+ if(a===null||!nSet){syn.textContent='Aucune note simulée pour l\'instant : déplace un curseur ou choisis un scénario.';tone(syn,'var(--soft)','var(--ink)')}
+ else if(a>=10){const mn=mention(a);syn.textContent=`Avec ces notes, tu valides « ${sn} » avec ${f2(a)}/20${mn?` et tu obtiens la mention ${mn}`:''}.${ko?` Attention : ${ko} matière${ko>1?'s restent':' reste'} sous 10.`:''}`;tone(syn,'var(--ok2)','#0a5c33')}
+ else{syn.textContent=`Avec ces notes, il te manquerait ${f2(10-a)} point${10-a>=2?'s':''} pour valider « ${sn} ».`;tone(syn,'var(--bad2)','#8e1c1c')}
+ const Y=simYear(a);$('simYear').textContent=Y.y===null?'–':f2(Y.y)+'/20';$('simAllAvg').textContent=Y.all===null?'–':f2(Y.all)+'/20';
+ /* seuils : même note (sur 20) pour toutes les évaluations à venir, hors rattrapage */
+ const up=simTargets().filter(t=>!t.has&&!t.rat).map(t=>t.key);
+ if(!up.length)$('simThr').innerHTML='<div style="grid-column:1/-1"><small>Aucune évaluation à venir</small><strong>Toutes tes notes sont connues</strong></div>';
+ else{const f=x=>stats(simMats(new Map(up.map(k=>[k,x])))).avg??0;
+  const need=T=>{if(f(0)>=T)return 'Déjà assuré';if(f(20)<T)return 'Impossible';let lo=0,hi=20;for(let n=0;n<40;n++){const md=(lo+hi)/2;f(md)>=T?hi=md:lo=md}return f2(hi)+'/20'};
+  $('simThr').innerHTML=[['Valider (10)',10],['Assez bien (12)',12],['Bien (14)',14],['Très bien (16)',16]].map(([l,T])=>`<div><small>${l}</small><strong>${esc(need(T))}</strong></div>`).join('')}
+ $('simMats').innerHTML=M.length?M.map((m,i)=>{const g0=matGrade(cur().matieres[i]).g,g=matGrade(m).g,ok=g!==null&&g>=10;
+  return `<div class="smat"><span class="nm">${esc(m.n||'Matière sans nom')}<small class="mut" style="display:block;font-size:12.5px">coef. ${esc(m.c||'–')}</small></span><span class="vv">${g0===null?'–':esc(f2(g0))} → <b>${g===null?'–':esc(f2(g))}</b></span><span class="tagv" style="${g===null?'background:var(--soft);color:var(--mut)':ok?'background:var(--ok2);color:#0a5c33':'background:var(--bad2);color:#8e1c1c'}">${g===null?'sans note':ok?'validée':'non validée'}</span></div>`}).join(''):'<p class="mut">Aucune matière.</p>';
+ const n=Object.keys(sm.v).filter(k=>sm.v[k]!==''&&simTargets().some(t=>t.key===k)).length;
+ $('simApply').disabled=!n;$('simApply').textContent=n>1?`Appliquer ces ${n} notes`:n?'Appliquer cette note':'Appliquer ces notes';
+}
+function setSimVal(key,v,sr){
+ const sm=simOf(),x=Math.min(sr,Math.max(0,v));sm.v[key]=String(r05(x));
+ const row=document.querySelector(`[data-srow="${key}"]`);if(row){row.classList.remove('unset');const r=row.querySelector('[data-sim]'),nb=row.querySelector('[data-simn]');if(r&&document.activeElement!==r)r.value=sm.v[key];if(nb&&document.activeElement!==nb)nb.value=sm.v[key];
+  const sv=$('sv-'+key.replace(':','-'));if(sv)sv.innerHTML=`${esc(fc(num(sm.v[key])))}<small>/${sr}</small>`}
+}
+function scenario(kind){
+ const T=simTargets().filter(t=>!t.has);
+ if(!T.length){toast('Aucune évaluation à venir dans ce semestre');return}
+ const semAvg=stats(cur().matieres).avg;
+ T.forEach(t=>{let g20=kind==='prudent'?10:kind==='ambitieux'?15:(matGrade(t.m).g??semAvg??10);if(t.rat&&kind!=='realiste')return;setSimVal(t.key,g20*t.sr/20,t.sr)});
+ save();renderSim();toast({prudent:'Scénario prudent : 10/20 partout',realiste:'Scénario réaliste : ta moyenne actuelle dans chaque matière',ambitieux:'Scénario ambitieux : 15/20 partout'}[kind]);
+}
+function simSummary(){
+ const M=simMats(),st=stats(M),Y=simYear(st.avg),sm=simOf(),sn=cur().nom||'Semestre';let t=`Scénario « Et si ? » – ${sn}\n\nNotes simulées :\n`;
+ simTargets().forEach(x=>{const v=sm.v[x.key];if(v!==undefined&&v!=='')t+=`- ${x.m.n||'Matière'} · ${x.e.lib||'Évaluation'} : ${fc(num(v))}/${x.sr}\n`});
+ t+=`\nPar matière :\n`;M.forEach(m=>{const g=matGrade(m).g;if(g!==null)t+=`- ${m.n||'Matière'} : ${f2(g)}/20${g>=10?'':' (non validée)'}\n`});
+ const mn=st.avg!==null?mention(st.avg):'';
+ return t+`\nMoyenne simulée du semestre : ${st.avg===null?'–':f2(st.avg)+'/20'}${mn?' (mention '+mn+')':''}\nMoyenne annuelle simulée : ${Y.y===null?'–':f2(Y.y)+'/20'}\nSimulé sur Ligne Étudiante`;
+}
+
+function needCalc(mats,sn){
+ const T=num($('nTarget').value),out=$('nRes'),v=$('nEv').value;$('nCoefL').hidden=v!=='new';
+ const show=(html,bg,fg)=>{out.innerHTML=html;tone(out,bg,fg)};
+ if(T===null||T<0||T>20){show('Indique une moyenne visée entre 0 et 20.','var(--soft)','var(--ink)');return}
+ const say=(x,sr,what)=>x<=0?`${what} : déjà assuré, même avec 0/${sr}.`:x>sr?`${what} : il faudrait ${esc(f2(x))}/${sr}, impossible avec cette seule évaluation.`:`${what} : au moins <strong>${esc(f2(x))}/${sr}</strong>.`;
+ if(v==='new'){const C=num($('nCoef').value);if(C===null||C<=0){show('Indique le coefficient de la nouvelle note.','var(--soft)','var(--ink)');return}
+  const {sum,co}=stats(mats),x=(T*(co+C)-sum)/C;
+  show(`Pour viser ${esc(fc(T))} en « ${esc(sn)} », ${say(x,20,'il te faut').replace(/^il/,'il')}`,x>20?'var(--bad2)':x>14?'var(--warn2)':'var(--blue2)',x>20?'#8e1c1c':x>14?'#5c3c00':'#1a3fe0');return}
+ const [i,j]=v.split(':').map(Number),m=mats[i],e=m&&m.notes[j];
+ if(!e){show('Choisis une évaluation.','var(--soft)','var(--ink)');return}
+ const sr=num(e.sur)||20,we=num(e.p)||0,cm=num(m.c)||0;
+ if(we<=0||cm<=0){show('Cette évaluation ou sa matière n\'a pas de poids : elle ne change pas la moyenne.','var(--soft)','var(--ink)');return}
+ /* autres matières */
+ let So=0,Co=0;mats.forEach((o,k)=>{if(k===i)return;const c=num(o.c),G=matGrade(o);if(G.g!==null&&c>0){So+=G.g*c;Co+=c}});
+ const G=matGrade(m,j);/* sans l'évaluation visée : W,K = évaluations déjà notées */
+ const gNeed=(T*(Co+cm)-So)/cm,x20=(gNeed*(G.W+we)-G.K)/we,v20=(10*(G.W+we)-G.K)/we;
+ const xs=x20*sr/20,vs=v20*sr/20,lib=esc(e.lib||'cette évaluation'),mn=esc(m.n||'cette matière');
+ show(`<span style="font-weight:500">À ton ${lib} en ${mn} :</span><br>${say(xs,sr,`Pour viser ${esc(fc(T))} de moyenne en « ${esc(sn)} »`)}<br>${say(vs,sr,'Pour valider la matière (10/20)')}`,xs>sr?'var(--bad2)':x20>14?'var(--warn2)':'var(--blue2)',xs>sr?'#8e1c1c':x20>14?'#5c3c00':'#1a3fe0');
+}
+
+/* ---------- Budget ---------- */
+const FUN=/sortie|restau|resto|bar\b|soir|abonn|netflix|spotify|disney|prime|shopping|v[êe]tement|loisir|voyage|vacance|cadeau|jeu|gaming|\bsport|salle de sport|tabac|cigarette|livraison|uber|deliveroo|caf[ée]|cin[ée]ma|concert|f[êe]te|alcool/i;
+const typeOf=r=>r.t==='e'||r.t==='b'?r.t:(FUN.test(r.n||'')?'e':'b');
+function rowsB(k,ph){
+ return S[k].map((r,i)=>`<div class="r ${k==='d'?'rd':'rb'}">
+  <input aria-label="Intitulé" data-k="${k}" data-i="${i}" data-f="n" value="${esc(r.n)}" placeholder="${ph}">${k==='d'?`
+  <select aria-label="Type de dépense" data-k="d" data-i="${i}" data-f="t"><option value="b"${typeOf(r)==='b'?' selected':''}>Essentiel</option><option value="e"${typeOf(r)==='e'?' selected':''}>Plaisir</option></select>`:''}
+  <input aria-label="Montant mensuel en euros" type="number" inputmode="decimal" min="0" step="5" data-k="${k}" data-i="${i}" data-f="v" value="${esc(r.v)}" placeholder="0 €">
+  <button class="x" type="button" aria-label="Supprimer cette ligne" data-del="${k}" data-i="${i}">×</button></div>`).join('');
+}
+function renderB(){$('rRows').innerHTML=rowsB('r','Ex. Job étudiant');$('dRows').innerHTML=rowsB('d','Ex. Courses');$('bSave').value=S.s??'';calcB()}
+function statsB(){
+ const tin=S.r.reduce((s,r)=>s+Math.max(0,num(r.v)||0),0),tout=S.d.reduce((s,r)=>s+Math.max(0,num(r.v)||0),0),sv=Math.max(0,num(S.s)||0);
+ return {tin,tout,sv,rest:tin-tout-sv};
+}
+function calcB(){
+ const {tin,tout,sv,rest}=statsB();
+ $('bIn').textContent=eur(tin);$('bOut').textContent=eur(tout);$('bSv').textContent=eur(sv);$('bYear').textContent=eur(sv*12);
+ const b=$('bRest');b.textContent=eur(rest);b.style.color=rest<0?'var(--bad)':'var(--ink)';
+ $('bDay').textContent=rest>0?`Soit environ ${eur(rest/30)} par jour.`:'';
+ const loyer=S.d.filter(r=>/loyer|logement/i.test(r.n||'')).reduce((s,r)=>s+(num(r.v)||0),0);
+ let m;
+ if(!tin&&!tout)m='<p class="alert a-warn">Commence par entrer tes revenus et tes dépenses.</p>';
+ else if(tin-tout<0)m=`<p class="alert a-bad"><strong>Budget dans le rouge</strong> : tes dépenses dépassent tes revenus de ${esc(eur(tout-tin))} par mois. Repère tes plus gros postes et vérifie les aides plus bas.</p>`;
+ else if(rest<0)m=`<p class="alert a-warn">Tes dépenses passent, mais ton épargne est trop ambitieuse pour l'instant : ${esc(eur(Math.max(0,tin-tout)))} par mois maximum.</p>`;
+ else if(tin&&loyer/tin>0.5)m=`<p class="alert a-warn">Ton logement représente <strong>${Math.round(loyer/tin*100)} %</strong> de tes revenus. Vérifie que tu touches bien l'aide au logement.</p>`;
+ else if(rest<50)m='<p class="alert a-warn">Ça passe, mais de justesse : très peu de marge en cas d\'imprévu.</p>';
+ else m=`<p class="alert a-ok"><strong>Budget équilibré.</strong>${sv?' Ton épargne est déjà prévue.':' Pense à mettre une petite somme de côté chaque mois.'}</p>`;
+ $('bAlert').innerHTML=m;
+ const ds=S.d.map(r=>({n:r.n||'Sans nom',v:Math.max(0,num(r.v)||0)})).filter(r=>r.v>0).sort((x,y)=>y.v-x.v),mx=ds.length?ds[0].v:1;
+ $('bBars').innerHTML=ds.length?ds.map(r=>`<div class="bar"><span class="n" title="${esc(r.n)}">${esc(r.n)}</span><span class="t"><i style="width:${r.v/mx*100}%"></i></span><span class="v">${esc(eur(r.v))}</span><span class="pc">${tin?Math.round(r.v/tin*100)+' %':''}</span></div>`).join(''):'<p class="mut">Ajoute tes dépenses pour voir la répartition.</p>';
+ solutions(tin,tout,sv,rest);
+ calcT();calcG();
+ hero();
+}
+/* ---------- Suggestions en un clic ---------- */
+const CHIPS=[['Assurance habitation','b'],['Mutuelle santé','b'],['Électricité','b'],['Fournitures','b'],['Frais de scolarité (÷12)','b'],['Vêtements','e'],['Restaurants','e'],['Sport','e'],['Cadeaux','e'],['Voyages (÷12)','e']];
+const GCHIPS=['Ordinateur','Permis de conduire','Voyage','Réserve d\'urgence','Semestre à l\'étranger'];
+function renderChips(){
+ $('dChips').innerHTML=CHIPS.map(([n,t],i)=>`<button class="chipb" type="button" data-chip="${i}">+ ${esc(n)}</button>`).join('');
+ $('gChips').innerHTML=GCHIPS.map((n,i)=>`<button class="chipb" type="button" data-gchip="${i}">+ ${esc(n)}</button>`).join('');
+}
+
+/* ---------- Suivi du mois ---------- */
+const curYM=()=>ymOf(today());
+const monthList=()=>{const k=curYM();if(!Array.isArray(S.trk[k]))S.trk[k]=[];return S.trk[k]};
+function renderT(){
+ const L=monthList(),k=curYM();
+ $('tMonth').textContent='Dépenses de '+monthName(k);
+ $('tCount').textContent=L.length?`${L.length} dépense${L.length>1?'s':''}`:'';
+ const idx=L.map((e,i)=>({...e,i})).sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i);
+ $('tList').innerHTML=L.length?idx.map(e=>`<div class="ent"><span class="dt">${esc(e.d.slice(8,10)+'/'+e.d.slice(5,7))}</span><span class="nm">${esc(e.n||'Sans nom')}<small>${e.t==='e'?'Plaisir':'Essentiel'}</small></span><span class="am">${esc(eur2(num(e.v)||0))}</span><button class="x" type="button" aria-label="Supprimer cette dépense" data-deltr="${e.i}">×</button></div>`).join('')
+  :'<div class="empty">Aucune dépense notée pour l\'instant. Ajoute ta première dépense ci-dessus.</div>';
+ calcT();
+}
+const eur2=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
+function finMois(){
+ const {tin,sv}=statsB(),L=monthList(),d=new Date(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),left=dim-d.getDate()+1;
+ const spent=L.reduce((s,e)=>s+Math.max(0,num(e.v)||0),0),dispo=Math.max(0,tin-sv),rest=dispo-spent;
+ return {tin,sv,L,dim,left,spent,dispo,rest,perDay:rest/left,day:d.getDate()};
+}
+function calcT(){
+ const F=finMois();
+ $('fDay').innerHTML=F.dispo?`${esc(eur(Math.max(0,F.perDay)))}<small>/ jour</small>`:'–';
+ $('fSub').textContent=F.dispo?`Pendant les ${F.left} jour${F.left>1?'s':''} restants de ${monthName(curYM())}, aujourd'hui compris.`:'Remplis d\'abord tes revenus dans « Mon budget ».';
+ const p=F.dispo?Math.min(100,F.spent/F.dispo*100):0;
+ $('fTrack').style.width=p+'%';$('fTrack').style.background=F.rest<0?'var(--bad)':'var(--blue)';
+ $('fPct').textContent=F.dispo?Math.round(F.spent/F.dispo*100)+' % du disponible':'';
+ $('fDispo').textContent=eur(F.dispo);$('fSpent').textContent=eur2(F.spent);
+ $('fLeft').textContent=eur(F.rest);$('fLeft').style.color=F.rest<0?'var(--bad)':'';
+ const d=new Date(),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));
+ const ms=`${mon.getFullYear()}-${pad(mon.getMonth()+1)}-${pad(mon.getDate())}`;
+ $('fWeek').textContent=eur2(F.L.filter(e=>e.d>=ms).reduce((s,e)=>s+Math.max(0,num(e.v)||0),0));
+ const pace=F.dispo*F.day/F.dim;let m='';
+ if(!F.dispo)m='';
+ else if(F.rest<0)m=`<p class="alert a-bad"><strong>Budget du mois dépassé</strong> de ${esc(eur(-F.rest))}. Limite les dépenses plaisir jusqu'à la fin du mois.</p>`;
+ else if(F.spent>pace*1.15&&F.spent>0)m=`<p class="alert a-warn">Tu dépenses un peu plus vite que prévu : à ce stade du mois, tu aurais dû dépenser environ ${esc(eur(pace))}.</p>`;
+ else if(F.L.length)m='<p class="alert a-ok"><strong>Tu es dans les clous.</strong> Continue comme ça.</p>';
+ $('fAlert').innerHTML=m;
+ const {B,E}=splitBE();let rB=0,rE=0;F.L.forEach(e=>{const v=Math.max(0,num(e.v)||0);e.t==='e'?rE+=v:rB+=v});
+ $('fCmp').innerHTML=[['Essentiel',B,rB],['Plaisir',E,rE]].map(([n,pl,re])=>{const pp=pl?Math.min(100,re/pl*100):re?100:0,over=re>pl;
+  return `<div><div class="hd2" style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>${n}</span><b style="white-space:nowrap;color:${over?'var(--bad)':'var(--ink)'}">${esc(eur2(re))} <span class="mut" style="font-weight:500">/ ${esc(eur(pl))} prévus</span></b></div><div class="strack"><i style="width:${pp}%;background:${over?'var(--bad)':'var(--ink)'}"></i></div></div>`}).join('');
+}
+
+/* ---------- Objectifs ---------- */
+function monthsTo(dl){if(!/^\d{4}-\d{2}$/.test(dl||''))return null;const [y,m]=dl.split('-').map(Number),d=new Date();return (y-d.getFullYear())*12+(m-1-d.getMonth())}
+function renderG(){
+ $('gRows').innerHTML=S.goals.length?S.goals.map((g,i)=>`<div class="goal">
+  <div class="rg"><input aria-label="Nom de l'objectif" data-k="g" data-i="${i}" data-f="n" value="${esc(g.n)}" placeholder="Ex. Voyage"><input aria-label="Montant visé en euros" type="number" inputmode="decimal" min="0" step="10" data-k="g" data-i="${i}" data-f="v" value="${esc(g.v)}" placeholder="Objectif €"><button class="x" type="button" aria-label="Supprimer cet objectif" data-del="g" data-i="${i}">×</button></div>
+  <div class="rg2"><label>Déjà de côté (€)<input type="number" inputmode="decimal" min="0" step="10" data-k="g" data-i="${i}" data-f="a" value="${esc(g.a)}" placeholder="0"></label><label>Pour quand ?<input type="month" data-k="g" data-i="${i}" data-f="dl" value="${esc(g.dl)}" placeholder="2027-06"></label></div></div>`).join('')
+  :'<div class="empty">Aucun objectif pour l\'instant. Ajoute-en un ci-dessous.</div>';
+ calcG();
+}
+function calcG(){
+ const {sv}=statsB();let need=0,valid=0;
+ const cards=S.goals.map(g=>{const v=Math.max(0,num(g.v)||0),a=Math.max(0,num(g.a)||0),m=monthsTo(g.dl),p=v?Math.min(100,a/v*100):0,left=Math.max(0,v-a);
+  let info;
+  if(!v)info='Indique un montant.';
+  else if(a>=v)info='Objectif atteint, bravo !';
+  else if(m===null)info='Choisis une date pour calculer l\'effort mensuel.';
+  else if(m<=0)info=`Date dépassée : il manque ${eur(left)}.`;
+  else{const pm=left/m;need+=pm;valid++;info=`${eur(pm)} par mois pendant ${m} mois (jusqu'en ${monthName(g.dl)})`}
+  return `<div class="gcard"><div class="top2"><span>${esc(g.n||'Sans nom')}</span><span>${Math.round(p)} %</span></div><div class="strack"><i style="width:${p}%;background:${a>=v&&v?'var(--ok)':'var(--blue)'}"></i></div><p class="mut" style="font-size:14px;margin-top:8px">${esc(eur(a))} sur ${esc(eur(v))} · ${esc(info)}</p></div>`});
+ $('gCards').innerHTML=cards.length?cards.join(''):'<p class="mut">Tes objectifs apparaîtront ici.</p>';
+ $('gNeed').innerHTML=valid?`${esc(eur(need))}<small>/ mois</small>`:'–';
+ $('gSub').textContent=valid?`Pour atteindre ${valid>1?'tes '+valid+' objectifs':'ton objectif'} à temps.`:'Ajoute un objectif avec un montant et une date.';
+ let m='';
+ if(valid&&sv>=need-0.5)m=`<p class="alert a-ok"><strong>C'est faisable.</strong> Ton épargne prévue (${esc(eur(sv))} par mois) couvre tes objectifs.</p>`;
+ else if(valid)m=`<p class="alert a-warn">Ton épargne prévue (${esc(eur(sv))} par mois) ne suffit pas : il manque ${esc(eur(need-sv))} par mois. Augmente ton épargne dans « Mon budget », repousse une date ou réduis un montant.</p>`;
+ $('gAlert').innerHTML=m;
+}
+
+/* ---------- Vues du budget ---------- */
+function showView(v){S.bv=v;save();
+ document.querySelectorAll('[data-bv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bv===v));
+ $('bvPlan').hidden=v!=='plan';$('bvSuivi').hidden=v!=='suivi';$('bvObj').hidden=v!=='obj';
+}
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+const RULES={'503020':[50,30,20],'602515':[60,25,15]};
+function rule(){const k=S.rule.k;if(RULES[k])return {b:RULES[k][0],e:RULES[k][1],s:RULES[k][2],ok:true};
+ const b=Math.max(0,num(S.rule.b)||0),e=Math.max(0,num(S.rule.e)||0),sv=Math.max(0,num(S.rule.s)||0);return {b,e,s:sv,ok:Math.round(b+e+sv)===100}}
+function splitBE(){let B=0,E=0;S.d.forEach(r=>{const v=Math.max(0,num(r.v)||0);typeOf(r)==='e'?E+=v:B+=v});return {B,E}}
+function donut(tin,B,E,sv,rest){
+ const parts=[['Essentiel',B,'#111'],['Plaisir',E,'#1f4bff'],['Épargne',sv,'#0f8a4b'],['Non dépensé',Math.max(0,rest),'#d9d9d9']];
+ const tot=Math.max(tin,B+E+sv)||1;let off=25,seg='';
+ parts.forEach(([n,v,c])=>{if(v<=0)return;const p=v/tot*100;seg+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"></circle>`;off-=p});
+ $('bDonut').innerHTML=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="#f0f0f0" stroke-width="5"></circle>${seg}<text x="21" y="20" text-anchor="middle" font-size="4.2" font-weight="800" fill="#111" font-family="Manrope,sans-serif">${esc(eur(tin))}</text><text x="21" y="25" text-anchor="middle" font-size="2.8" fill="#6b6b6b" font-family="Manrope,sans-serif">de revenus</text>`;
+ $('bLegend').innerHTML=parts.map(([n,v,c])=>`<div><i style="background:${c}"></i><span>${n}</span><b>${esc(eur(v))} <span class="mut" style="font-weight:500">${tin?Math.round(v/tin*100)+' %':''}</span></b></div>`).join('');
+}
+function solutions(tin,tout,sv,rest){
+ const {B,E}=splitBE(),R=rule();
+ $('bPerso').hidden=S.rule.k!=='perso';$('bRule').value=S.rule.k;
+ $('bRuleTxt').textContent=R.ok?`Objectif : ${R.b} % pour l'essentiel, ${R.e} % pour les plaisirs, ${R.s} % pour l'épargne.`:`Le total doit faire 100 % (actuellement ${fc(R.b+R.e+R.s)} %).`;
+ $('bRuleTxt').style.color=R.ok?'':'var(--bad)';
+ donut(tin,B,E,sv,rest);
+ const find=re=>S.d.filter(r=>re.test(r.n||'')).reduce((s,r)=>s+Math.max(0,num(r.v)||0),0);
+ const pct=x=>tin?x/tin*100:0;
+ const rows=[['Essentiel',B,R.b,'max'],['Plaisir',E,R.e,'max'],['Épargne',sv,R.s,'min']];
+ $('bSplit').innerHTML=tin?rows.map(([n,v,t,k])=>{const p=pct(v),ok=k==='max'?p<=t:p>=t;
+  return `<div><div class="hd2"><span>${n} <span class="mut">· ${esc(eur(v))}</span></span><b style="color:${ok?'var(--ok)':'var(--bad)'}">${Math.round(p)} % <span class="mut" style="font-weight:500">/ ${t} %</span></b></div>
+  <div class="strack"><i style="width:${Math.min(100,p)}%;background:${ok?'var(--ok)':'var(--bad)'}"></i><b style="left:${Math.min(100,t)}%" title="Objectif ${t} %"></b></div></div>`}).join('')
+  :'<p class="mut">Ajoute tes revenus pour voir ta répartition.</p>';
+ $('bIdeal').innerHTML=`<div><small>Essentiel max.</small><strong>${esc(eur(tin*R.b/100))}</strong></div><div><small>Plaisir max.</small><strong>${esc(eur(tin*R.e/100))}</strong></div><div><small>Épargne min.</small><strong>${esc(eur(tin*R.s/100))}</strong></div>`;
+ const T=[];
+ const deficit=tout+sv-tin;
+ if(!tin&&!tout){$('bTips').innerHTML='<li><span><strong>Commence par remplir ton budget</strong><p>Les pistes apparaîtront ici.</p></span></li>';return}
+ if(deficit>0){const cE=Math.min(E,deficit),cB=deficit-cE;
+  T.push(['Rééquilibre ton mois',`Il te manque ${eur(deficit)} par mois. Proposition : réduire tes dépenses plaisir de ${eur(cE)}${cB>0?` et tes dépenses essentielles de ${eur(cB)}`:''}${sv?', ou baisser temporairement ton épargne':''}.`])}
+ const eM=tin*R.e/100;if(tin&&E>eM)T.push(['Allège tes dépenses plaisir',`Elles représentent ${Math.round(pct(E))} % de tes revenus. Les ramener à ${R.e} % libérerait ${eur(E-eM)} par mois, soit ${eur((E-eM)*12)} sur l'année.`]);
+ const loyer=find(/loyer|logement/i);
+ if(loyer&&!S.r.some(r=>/apl|caf|logement/i.test(r.n||'')&&num(r.v)>0))T.push(['Vérifie ton aide au logement',`Tu paies ${eur(loyer)} de loyer sans APL indiquée. Fais une simulation sur caf.fr : c'est souvent la plus grosse aide étudiante.`]);
+ else if(tin&&loyer>tin*.45)T.push(['Allège ton logement',`Ton loyer pèse ${Math.round(pct(loyer))} % de tes revenus. Pistes : colocation, résidence du Crous, ou un logement un peu plus loin mais bien desservi.`]);
+ const courses=find(/course|aliment|nourriture|supermarch/i);
+ if(tin&&courses>tin*.2)T.push(['Réduis la note des courses',`${eur(courses)} par mois : cuisine en grande quantité, privilégie les marques distributeur, les restaurants du Crous et les applis anti-gaspillage. Économie possible : environ ${eur(courses*.15)} par mois.`]);
+ const ab=find(/abonn|netflix|spotify|disney|prime|deezer|canal/i);
+ if(ab>0)T.push(['Fais le tri dans tes abonnements',`${eur(ab)} par mois, soit ${eur(ab*12)} par an. Garde ceux que tu utilises vraiment, profite des offres étudiantes ou partage un forfait famille.`]);
+ const tr=find(/transport|essence|carburant|train|navigo|bus|m[ée]tro/i);
+ if(tr>0)T.push(['Optimise tes transports','Vérifie le tarif étudiant ou jeune de ton réseau de transport, et la carte de réduction train si tu rentres souvent chez toi.']);
+ if(rest>=0&&tin&&sv<tin*.1){const z=r5(Math.min(Math.max(rest+sv,0),tin*.1));if(z>sv)T.push(['Automatise ton épargne',`Programme un virement automatique de ${eur(z)} vers un livret le jour où tu reçois ton argent : tu épargnes avant de dépenser.`])}
+ if(rest>tin*.1)T.push(['Place ton surplus',`Il te reste ${eur(rest)} non prévus. En mettre la moitié de côté chaque mois, c'est ${eur(rest/2*12)} de plus en un an.`]);
+ if(tout>0)T.push(['Construis une réserve d\'urgence',`Vise environ un mois de dépenses (${eur(tout)}) de côté pour faire face aux imprévus : panne, réparation, frais médicaux.`]);
+ if(deficit>0&&!S.r.some(r=>/job|travail|salaire|baby|cours/i.test(r.n||'')&&num(r.v)>0))T.push(['Ajoute un petit revenu','Quelques heures par semaine de cours particuliers, de garde d\'enfants ou de missions ponctuelles suffisent souvent à combler l\'écart.']);
+ $('bTips').innerHTML=T.slice(0,6).map(([t,d])=>`<li><span><strong>${esc(t)}</strong><p>${esc(d)}</p></span></li>`).join('');
+}
+
+/* ---------- Aperçu ---------- */
+function hero(){
+ const Y=year(),{rest}=statsB();
+ $('hAvg').innerHTML=Y.y===null?'–':`${f2(Y.y)}<small>/20</small>`;
+ setTag($('hTag'),Y.y);
+ $('hTrack').style.width=Y.y===null?'0':Math.min(100,Y.y*5)+'%';
+ $('hSems').innerHTML=Y.list.filter(x=>x.inY).map(x=>`<div class="line"><span>${esc(x.nom)}</span><span>${x.avg===null?'–':esc(f2(x.avg))+'/20'}</span></div>`).join('');
+ nudge();
+ $('hRest').textContent=eur(rest);
+ const F=finMois();$('hDay').textContent=F.dispo?eur(Math.max(0,F.perDay)):'–';
+}
+
+/* ---------- Onglets ---------- */
+function showTab(t,scroll){
+ const m=t!=='b';$('tabM').setAttribute('aria-selected',m);$('tabB').setAttribute('aria-selected',!m);
+ $('panM').hidden=!m;$('panB').hidden=m;
+ if(scroll)$('outils').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function fromHash(){const h=location.hash;if(h==='#budget')showTab('b',true);else if(h==='#moyenne')showTab('m',true)}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- Copier ---------- */
+async function copy(txt,msg='Résumé copié'){
+ try{await navigator.clipboard.writeText(txt);toast(msg)}
+ catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast(msg)}catch(_){toast('Copie impossible sur ce navigateur')}ta.remove()}
+}
+function sumM(){
+ const Y=year();let t='Mes moyennes\n';
+ S.sems.forEach(x=>{const st=stats(x.matieres);t+=`\n${x.nom||'Sans nom'} : ${st.avg===null?'–':f2(st.avg)+'/20'}\n`;
+  x.matieres.forEach(r=>{const G=matGrade(r);if(G.g===null)return;t+=`- ${r.n||'Sans nom'} : ${f2(G.g)}/20${G.prov?' (provisoire)':''}, coef. ${r.c||1}\n`;
+   if(r.notes.length>1)r.notes.forEach(e=>{const a=num(e.a);t+=`    · ${e.lib||'Évaluation'} : ${a===null?'pas encore de note':fc(a)+'/'+e.sur}${e.p?` (${fc(num(e.p)||0)}${r.pm==='pct'?' %':' coef.'})`:''}\n`})})});
+ const ys=Y.list.filter(x=>x.inY).map(x=>x.nom).join(' + ');
+ return t+`\nMoyenne annuelle${ys?' ('+ys+')':''} : ${Y.y===null?'–':f2(Y.y)+'/20'}\nMoyenne générale : ${Y.all===null?'–':f2(Y.all)+'/20'}\nCalculé sur Ligne Étudiante`;
+}
+function sumB(){
+ const {tin,tout,sv,rest}=statsB();let t=`Mon budget du mois\nRevenus : ${eur(tin)}\n`;
+ S.r.forEach(r=>{if(num(r.v))t+=`- ${r.n||'Sans nom'} : ${eur(num(r.v))}\n`});
+ t+=`Dépenses : ${eur(tout)}\n`;S.d.forEach(r=>{if(num(r.v))t+=`- ${r.n||'Sans nom'} : ${eur(num(r.v))}\n`});
+ const {B,E}=splitBE(),R=rule();
+ const p=x=>tin?Math.round(x/tin*100)+' %':'–';
+ return t+`Épargne : ${eur(sv)}\nReste à vivre : ${eur(rest)}\nRépartition : essentiel ${p(B)} · plaisir ${p(E)} · épargne ${p(sv)} (objectif ${R.b}/${R.e}/${R.s})\nCalculé sur Ligne Étudiante`;
+}
+
+/* ---------- Mes données ---------- */
+const FORMAT=3,MAXB=2*1024*1024;
+const daysSince=d=>{const t=Date.parse(d);return isFinite(t)?Math.floor((Date.parse(today())-t)/864e5):0};
+const fmtDate=d=>{const t=new Date(d+'T12:00:00');return isFinite(t)?t.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):d};
+const FIELDS=['sems','sem','yearSel','yearAuto','r','d','s','rule','goals','trk','bv','sim'];
+function payload(){const data={};FIELDS.forEach(k=>data[k]=clone(S[k]));return {app:'ligne-etudiante',format:FORMAT,exportedAt:new Date().toISOString(),data}}
+function nudge(){
+ const base=S.lastExport||S.firstUse,n=daysSince(base),show=n>30;
+ const txt=S.lastExport?`Ta dernière sauvegarde date de ${n} jours.`:`Tu n'as encore jamais sauvegardé tes données.`;
+ $('saveNudge').hidden=!show;if(show)$('saveNudge').innerHTML=`<span>${esc(txt)}</span><a href="#donnees" style="color:#5c3c00;font-weight:700">Sauvegarder maintenant</a>`;
+ $('dReminder').hidden=!show;if(show)$('dReminder').textContent=txt+' Pense à exporter un fichier pour ne rien perdre.';
+ $('dLast').textContent=S.lastExport?`Dernière sauvegarde exportée : le ${fmtDate(S.lastExport)}.`:'Aucune sauvegarde exportée pour l\'instant.';
+}
+/* nettoyage d'une sauvegarde (contenu non fiable) */
+function clean(o){
+ const str=(v,m=80)=>typeof v==='string'?v.slice(0,m):(typeof v==='number'&&isFinite(v)?String(v):'');
+ const nstr=(v,lo=-1e7,hi=1e7)=>{if(v===''||v==null)return '';const x=num(typeof v==='number'?String(v):v);return x===null||x<lo||x>hi?'':String(x)};
+ const arr=(v,m)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,m):[];
+ const ids=new Set();
+ let sems=Array.isArray(o.sems)?o.sems:(o.m&&typeof o.m==='object'?[{id:'s1',nom:'Semestre 1',matieres:o.m.s1},{id:'s2',nom:'Semestre 2',matieres:o.m.s2}]:null);
+ if(!sems)throw new Error('Aucun semestre trouvé dans cette sauvegarde.');
+ sems=arr(sems,30).map((x,i)=>{let id=typeof x.id==='string'&&/^[A-Za-z0-9_-]{1,30}$/.test(x.id)?x.id:'';if(!id||ids.has(id))id=newId()+i;ids.add(id);
+  return {id,nom:str(x.nom,40)||'Semestre '+(i+1),matieres:arr(x.matieres,200).map(m=>{
+   const out={n:str(m.n),c:nstr(m.c,0,100),pm:m.pm==='coef'?'coef':'pct',rat:m.rat===true};
+   if(Array.isArray(m.notes))out.notes=arr(m.notes,12).map(e=>{const sur=SURS.includes(String(e.sur))?String(e.sur):'20';return {lib:str(e.lib,30),sur,a:nstr(e.a,0,+sur),p:nstr(e.p,0,1000)}});
+   else out.notes=[{lib:'Note',a:nstr(m.a,0,20),p:'100',sur:'20'}];
+   if(!out.notes.length)out.notes=[newEv()];
+   return out})}});
+ if(!sems.length)throw new Error('Aucun semestre trouvé dans cette sauvegarde.');
+ const trk={};
+ if(o.trk&&typeof o.trk==='object'&&!Array.isArray(o.trk))Object.keys(o.trk).filter(k=>/^\d{4}-\d{2}$/.test(k)).slice(0,240).forEach(k=>{
+  const L=arr(o.trk[k],2000).filter(e=>typeof e.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&e.d.startsWith(k)).map(e=>{const r={d:e.d,n:str(e.n)||'Dépense',v:nstr(e.v,0,1e6),t:e.t==='e'?'e':'b'};if(e.fx)r.fx=1;return r}).filter(e=>num(e.v)>0);
+  if(L.length)trk[k]=L});
+ const rk=o.rule&&['503020','602515','perso'].includes(o.rule.k)?o.rule.k:'503020';
+ const R=o.rule&&typeof o.rule==='object'?o.rule:{};
+ const out={
+  sems,sem:sems.some(x=>x.id===o.sem)?o.sem:sems[0].id,
+  yearAuto:typeof o.yearAuto==='boolean'?o.yearAuto:true,
+  yearSel:Array.isArray(o.yearSel)?o.yearSel.filter(id=>sems.some(x=>x.id===id)):[],
+  r:arr(o.r,100).map(x=>({n:str(x.n),v:nstr(x.v,0,1e6)})),
+  d:arr(o.d,100).map(x=>{const r={n:str(x.n),v:nstr(x.v,0,1e6)};if(x.t==='e'||x.t==='b')r.t=x.t;return r}),
+  s:nstr(o.s,0,1e6),
+  rule:{k:rk,b:nstr(R.b,0,100)||50,e:nstr(R.e,0,100)||30,s:nstr(R.s,0,100)||20},
+  goals:arr(o.goals,50).map(g=>({n:str(g.n),v:nstr(g.v,0,1e7),a:nstr(g.a,0,1e7),dl:typeof g.dl==='string'&&/^\d{4}-\d{2}$/.test(g.dl)?g.dl:''})),
+  trk,bv:['plan','suivi','obj'].includes(o.bv)?o.bv:'plan',
+  sim:(()=>{const out={};if(o.sim&&typeof o.sim==='object'&&!Array.isArray(o.sim))Object.keys(o.sim).slice(0,30).forEach(k=>{const x=o.sim[k],sem=sems.find(y=>y.id===k);if(!sem||!x||typeof x!=='object')return;const v={};
+   if(x.v&&typeof x.v==='object'&&!Array.isArray(x.v))Object.keys(x.v).slice(0,500).forEach(key=>{const m=/^(\d{1,3}):(\d{1,2})$/.exec(key);if(!m)return;const mat=sem.matieres[+m[1]],ev=mat&&mat.notes[+m[2]];if(!ev)return;const val=nstr(x.v[key],0,+ev.sur||20);if(val!=='')v[key]=val});
+   out[k]={all:x.all===true,v}});return out})()
+ };
+ if(!out.r.length)out.r=[{n:'',v:''}];if(!out.d.length)out.d=[{n:'',v:''}];
+ return out;
+}
+let pending=null;
+function readBackup(text){
+ $('dErr').hidden=true;$('dPrev').hidden=true;pending=null;
+ try{
+  if(!text||!text.trim())throw new Error('Le fichier est vide.');
+  if(text.length>MAXB)throw new Error('Fichier trop volumineux (2 Mo maximum).');
+  let o;try{o=JSON.parse(text)}catch(e){throw new Error('Ce fichier n\'est pas une sauvegarde valide (format illisible).')}
+  if(!o||typeof o!=='object'||o.app!=='ligne-etudiante')throw new Error('Ce fichier ne vient pas de Ligne Étudiante.');
+  if(typeof o.format!=='number'||o.format<1)throw new Error('Format de sauvegarde inconnu.');
+  if(o.format>FORMAT)throw new Error('Cette sauvegarde vient d\'une version plus récente du site : recharge la page et réessaie.');
+  if(!o.data||typeof o.data!=='object')throw new Error('La sauvegarde ne contient pas de données.');
+  const data=clean(o.data);
+  const ne=data.sems.reduce((s,x)=>s+x.matieres.reduce((t,m)=>t+m.notes.length,0),0),nm=data.sems.reduce((s,x)=>s+x.matieres.length,0),nt=Object.values(data.trk).reduce((s,L)=>s+L.length,0);
+  const when=typeof o.exportedAt==='string'&&isFinite(Date.parse(o.exportedAt))?new Date(o.exportedAt).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'inconnue';
+  $('dSum').innerHTML=[`Sauvegarde du ${when}`,`${data.sems.length} semestre${data.sems.length>1?'s':''}, ${nm} matière${nm>1?'s':''} et ${ne} évaluation${ne>1?'s':''}`,`${data.r.filter(x=>x.n||x.v).length} revenu(s) et ${data.d.filter(x=>x.n||x.v).length} dépense(s) prévue(s)`,`${nt} dépense${nt>1?'s':''} suivie${nt>1?'s':''} sur ${Object.keys(data.trk).length} mois`,`${data.goals.length} objectif${data.goals.length>1?'s':''} d'épargne`].map(t=>`<li>${esc(t)}</li>`).join('');
+  pending=data;document.querySelector('input[name=imode][value=replace]').checked=true;$('dPrev').hidden=false;$('dImpYes').focus();
+ }catch(e){$('dErr').textContent=e.message||'Import impossible.';$('dErr').hidden=false}
+}
+function mergeIn(data){
+ const names=new Set(S.sems.map(x=>(x.nom||'').toLowerCase()));
+ data.sems.forEach(x=>{if(!names.has((x.nom||'').toLowerCase())){if(S.sems.some(y=>y.id===x.id))x.id=newId();S.sems.push(x)}});
+ Object.keys(data.trk).forEach(k=>{if(!Array.isArray(S.trk[k]))S.trk[k]=[];const sig=new Set(S.trk[k].map(e=>[e.d,e.n,e.v,e.t].join('|')));data.trk[k].forEach(e=>{if(!sig.has([e.d,e.n,e.v,e.t].join('|')))S.trk[k].push(e)})});
+ const gn=new Set(S.goals.map(g=>(g.n||'').toLowerCase()));data.goals.forEach(g=>{if(!gn.has((g.n||'').toLowerCase()))S.goals.push(g)});
+}
+function renderAll(){
+ $('pB').value=S.rule.b??'';$('pE').value=S.rule.e??'';$('pS').value=S.rule.s??'';
+ renderM();renderB();renderT();renderG();showView(S.bv);nudge();
+}
+function emptyState(){return {sems:[{id:'s1',nom:'Semestre 1',matieres:[newMat()]},{id:'s2',nom:'Semestre 2',matieres:[newMat()]}],sem:'s1',yearAuto:true,yearSel:['s1','s2'],r:[{n:'',v:''}],d:[{n:'',v:''}],s:'',rule:{k:'503020',b:50,e:30,s:20},goals:[],trk:{},bv:'plan',firstUse:today()}}
+
+/* ---------- Événements ---------- */
+const listOf=k=>k==='m'?cur().matieres:k==='g'?S.goals:S[k];
+const structural=new Set(['sur','pm','rat']);
+const onEdit=e=>{
+ const t=e.target,k=t.dataset.k;
+ if(t.dataset.sim||t.dataset.simn){const key=t.dataset.sim||t.dataset.simn,T=simTargets().find(x=>x.key===key);if(!T)return;const v=num(t.value);if(v===null){if(t.dataset.simn){delete simOf().v[key];save();const row=document.querySelector(`[data-srow="${key}"]`);row&&row.classList.add('unset');const sv=$('sv-'+key.replace(':','-'));if(sv)sv.innerHTML=`–<small>/${T.sr}</small>`;calcSim()}return}setSimVal(key,v,T.sr);save();calcSim();return}
+ if(t.id==='simGlob'){const g=num(t.value)||0;$('simGlobV').textContent=fc(g)+'/20';simTargets().filter(x=>!x.has&&!x.rat).forEach(x=>setSimVal(x.key,g*x.sr/20,x.sr));save();calcSim();return}
+ if(t.id==='simAll'){if(e.type!=='change')return;simOf().all=t.checked;save();renderSim();return}
+ if(k==='m1'){const m=cur().matieres[+t.dataset.i];if(!m)return;if(!m.notes.length)m.notes.push(newEv());m.notes[0].a=t.value;save();calcM();return}
+ if(k==='ev'){const m=cur().matieres[+t.dataset.i],ev=m&&m.notes[+t.dataset.j];if(!ev)return;ev[t.dataset.f]=t.value;save();if(t.dataset.f==='a'||t.dataset.f==='p'||t.dataset.f==='lib')renderNeedSel();calcM();return}
+ if(k==='mm'){if(e.type!=='change')return;const m=cur().matieres[+t.dataset.i];if(!m)return;if(t.dataset.f==='rat')m.rat=t.checked;else{m.pm=t.value==='coef'?'coef':'pct'}save();renderM();return}
+ if(k){const r=listOf(k)[+t.dataset.i];if(!r)return;r[t.dataset.f]=t.value;save();k==='m'?(t.dataset.f==='n'?(renderNeedSel(),calcM()):calcM()):k==='g'?calcG():calcB()}
+ else if(t.id==='bRule'){S.rule.k=t.value;if(t.value==='perso'&&num(S.rule.b)===null){S.rule.b=50;S.rule.e=30;S.rule.s=20}$('pB').value=S.rule.b??'';$('pE').value=S.rule.e??'';$('pS').value=S.rule.s??'';save();calcB()}
+ else if(t.id==='pB'||t.id==='pE'||t.id==='pS'){S.rule[{pB:'b',pE:'e',pS:'s'}[t.id]]=t.value;save();calcB()}
+ else if(t.id==='nTarget'||t.id==='nCoef'||t.id==='nEv')calcM();
+ else if(t.id==='bSave'){S.s=t.value;save();calcB()}
+ else if(t.id==='semNom'){cur().nom=t.value.slice(0,40);save();renderSemTabs();calcM()}
+ else if(t.id==='dWipeTxt'){$('dWipeYes').disabled=t.value.trim().toUpperCase()!=='EFFACER'}
+ else if(t.dataset.ysel&&e.type==='change'){const id=t.dataset.ysel;S.yearAuto=false;S.yearSel=t.checked?[...new Set([...S.yearSel,id])]:S.yearSel.filter(x=>x!==id);save();calcM()}
+ else if(t.id==='dFile'&&e.type==='change'){const f=t.files&&t.files[0];t.value='';if(!f)return;
+  if(f.size>MAXB){$('dErr').textContent='Fichier trop volumineux (2 Mo maximum).';$('dErr').hidden=false;$('dPrev').hidden=true;return}
+  const rd=new FileReader();rd.onload=()=>readBackup(String(rd.result||''));rd.onerror=()=>{$('dErr').textContent='Impossible de lire ce fichier.';$('dErr').hidden=false};rd.readAsText(f)}
+};
+document.addEventListener('input',onEdit);document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.dataset.ysel||t.id==='dFile'||t.dataset.k==='mm'||t.id==='simAll')onEdit(e)});
+const focusLast=box=>{const ins=$(box).querySelectorAll('input[data-f="n"]');ins[ins.length-1]?.focus()};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='undoBtn'){if(undoFn){const f=undoFn;undoFn=null;f()}$('toast').classList.remove('on');return}
+ if(t.dataset.sem){S.sem=t.dataset.sem;save();renderM();return}
+ if(t.dataset.simopen){simOpen=true;renderSim();$('simBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{const f=document.querySelector('#simBox [data-sim]')||$('simClose');f&&f.focus({preventScroll:true})},350);return}
+ if(t.dataset.scen){scenario(t.dataset.scen);return}
+ if(t.dataset.tog){const m=cur().matieres[+t.dataset.tog];if(!m)return;m.open=!m.open;save();renderM();const b=document.querySelector(`[data-tog="${t.dataset.tog}"]`);b&&b.focus();if(m.open){const f=document.querySelector(`#mRows input[data-k="ev"][data-i="${t.dataset.tog}"][data-f="a"]`);f&&f.focus()}return}
+ if(t.dataset.addev){const i=+t.dataset.addev,m=cur().matieres[i];if(!m)return;const n=m.notes.length;m.notes.push(newEv(n?'Partiel':'Note',m.pm==='pct'?'':'1'));m.open=true;save();renderM();const f=document.querySelectorAll(`#mRows input[data-k="ev"][data-i="${i}"][data-f="lib"]`);f[f.length-1]?.focus();return}
+ if(t.dataset.preset){const i=+t.dataset.i,m=cur().matieres[i];if(!m)return;const old=clone(m.notes),cc=String(t.dataset.preset),first=m.notes[0]&&m.notes[0].a;
+  m.notes=[{lib:'CC',a:first||'',p:cc,sur:'20'},{lib:'Partiel',a:'',p:String(100-+cc),sur:'20'}];m.pm='pct';m.open=true;save();renderM();toast(`CC ${cc} % + Partiel ${100-+cc} %`,()=>{m.notes=old;save();renderM()});return}
+ if(t.dataset.delev){const i=+t.dataset.i,j=+t.dataset.delev,m=cur().matieres[i];if(!m)return;delete S.sim[S.sem];const [it]=m.notes.splice(j,1);if(!m.notes.length)m.notes.push(newEv());save();renderM();toast('Évaluation supprimée',()=>{if(m.notes.length===1&&!m.notes[0].a&&j===0)m.notes=[it];else m.notes.splice(j,0,it);save();renderM()});return}
+ if(t.dataset.bv){showView(t.dataset.bv);return}
+ if(t.dataset.chip){const [n,ty]=CHIPS[+t.dataset.chip];if(S.d.some(r=>(r.n||'').toLowerCase()===n.toLowerCase())){toast('Déjà dans ta liste');return}
+  S.d.push({n,v:'',t:ty});save();renderB();const ins=$('dRows').querySelectorAll('input[data-f="v"]');ins[ins.length-1]?.focus();toast(n+' ajouté');return}
+ if(t.dataset.gchip){const n=GCHIPS[+t.dataset.gchip];S.goals.push({n,v:'',a:'',dl:addMonths(6)});save();renderG();const ins=$('gRows').querySelectorAll('input[data-f="v"]');ins[ins.length-1]?.focus();return}
+ if(t.dataset.deltr){const L=monthList(),i=+t.dataset.deltr,[it]=L.splice(i,1);save();renderT();hero();toast('Dépense supprimée',()=>{L.splice(i,0,it);save();renderT();hero()});return}
+ if(t.dataset.del==='m')delete S.sim[S.sem];
+ if(t.dataset.del){const k=t.dataset.del,L=listOf(k),i=+t.dataset.i,[it]=L.splice(i,1),rr=()=>k==='m'?renderM():k==='g'?renderG():renderB();save();rr();toast('Ligne supprimée',()=>{L.splice(i,0,it);save();rr()});return}
+ switch(t.id){
+  case 'tabM':showTab('m');break;
+  case 'tabB':showTab('b');break;
+  case 'mAdd':cur().matieres.push(newMat());save();renderM();focusLast('mRows');break;
+  case 'semAdd':{const x={id:newId(),nom:nextName(),matieres:[newMat()]};S.sems.push(x);S.sem=x.id;autoYear();save();renderM();focusLast('mRows');toast(x.nom+' ajouté');break}
+  case 'semDel':if(S.sems.length<2){toast('Il doit rester au moins un semestre');break}
+   {const c=cur(),n=c.matieres.filter(m=>m.n||m.a).length;$('semConfirmTxt').textContent=`Supprimer « ${c.nom||'ce semestre'} »${n>1?` et ses ${n} matières`:n?' et sa matière':''} ?`;$('semConfirm').hidden=false;$('semDelNo').focus()}break;
+  case 'semDelNo':$('semConfirm').hidden=true;$('semDel').focus();break;
+  case 'semDelYes':{if(S.sems.length<2)break;const i=S.sems.findIndex(x=>x.id===S.sem),[rm]=S.sems.splice(i,1),prevSel=[...S.yearSel],prevAuto=S.yearAuto;
+   S.yearSel=S.yearSel.filter(x=>x!==rm.id);S.sem=S.sems[Math.min(i,S.sems.length-1)].id;autoYear();save();renderM();
+   toast(`« ${rm.nom||'Semestre'} » supprimé`,()=>{S.sems.splice(i,0,rm);S.sem=rm.id;S.yearSel=prevSel;S.yearAuto=prevAuto;save();renderM()});break}
+  case 'rAdd':S.r.push({n:'',v:''});save();renderB();focusLast('rRows');break;
+  case 'dAdd':S.d.push({n:'',v:''});save();renderB();focusLast('dRows');break;
+  case 'mReset':{const c=cur(),old=c.matieres;c.matieres=[newMat()];save();renderM();toast(`« ${c.nom||'Semestre'} » vidé`,()=>{c.matieres=old;save();renderM()});break}
+  case 'bReset':S.r=[{n:'',v:''}];S.d=[{n:'',v:''}];S.s='';save();renderB();toast('Budget remis à zéro');break;
+  case 'mEx':S.sems=clone(EX.sems);S.sem='s1';S.yearAuto=true;autoYear();save();renderM();toast('Exemple rechargé');break;
+  case 'bEx':S.r=clone(EX.r);S.d=clone(EX.d);S.s=EX.s;save();renderB();toast('Exemple rechargé');break;
+  case 'mCopy':copy(sumM());break;
+  case 'simClose':simOpen=false;$('simConfirm').hidden=true;renderSim();document.querySelector('[data-simopen]')?.focus();break;
+  case 'simReset':{const sm=simOf();sm.v={};save();$('simGlobV').textContent='–';renderSim();toast('Simulation réinitialisée');break}
+  case 'simCopy':copy(simSummary(),'Scénario copié');break;
+  case 'simApply':{const sm=simOf(),keys=Object.keys(sm.v).filter(k=>sm.v[k]!==''&&simTargets().some(t=>t.key===k));if(!keys.length)break;$('simConfirmTxt').textContent=`Recopier ${keys.length} note${keys.length>1?'s':''} simulée${keys.length>1?'s':''} dans tes vraies notes de « ${cur().nom||'ce semestre'} » ?`;$('simConfirm').hidden=false;$('simApplyNo').focus();break}
+  case 'simApplyNo':$('simConfirm').hidden=true;break;
+  case 'simApplyYes':{const sm=simOf(),sem=cur(),old=[],T=simTargets();Object.keys(sm.v).forEach(k=>{const tg=T.find(x=>x.key===k);if(!tg||sm.v[k]==='')return;old.push([tg.e,tg.e.a]);tg.e.a=sm.v[k]});const oldV=clone(sm.v);sm.v={};$('simConfirm').hidden=true;save();renderM();
+   toast(`${old.length} note${old.length>1?'s':''} appliquée${old.length>1?'s':''}`,()=>{old.forEach(([e,a])=>e.a=a);S.sim[sem.id]={all:sm.all,v:oldV};save();renderM()});break}
+  case 'bCopy':copy(sumB());break;
+  case 'gAdd':S.goals.push({n:'',v:'',a:'',dl:addMonths(6)});save();renderG();focusLast('gRows');break;
+  case 'tFixed':{const L=monthList();let c=0;S.d.forEach(r=>{const v=num(r.v);if(typeOf(r)==='b'&&v>0&&!L.some(e=>e.n===r.n&&e.fx)){L.push({d:today(),n:r.n||'Dépense',v:String(v),t:'b',fx:1});c++}});save();renderT();hero();toast(c?`${c} dépense${c>1?'s':''} ajoutée${c>1?'s':''}`:'Déjà ajoutées ce mois-ci');break}
+  case 'tClear':{const k=curYM(),old=S.trk[k];S.trk[k]=[];save();renderT();hero();toast('Mois vidé',()=>{S.trk[k]=old;save();renderT();hero()});break}
+  case 'dExport':{const txt=JSON.stringify(payload(),null,2);try{const url=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`ligne-etudiante-sauvegarde-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);S.lastExport=today();save();nudge();toast('Sauvegarde téléchargée')}catch(e){toast('Téléchargement impossible : utilise « Copier mes données »')}break}
+  case 'dCopy':copy(JSON.stringify(payload()),'Données copiées').then(()=>{S.lastExport=today();save();nudge()});break;
+  case 'dPick':$('dFile').click();break;
+  case 'dPasteGo':readBackup($('dPaste').value);break;
+  case 'dImpNo':pending=null;$('dPrev').hidden=true;break;
+  case 'dImpYes':{if(!pending)break;const mode=document.querySelector('input[name=imode]:checked')?.value||'replace';
+   if(mode==='merge')mergeIn(pending);else{const keep={firstUse:S.firstUse,lastExport:S.lastExport};S=Object.assign(pending,keep)}
+   migrate(S);save();pending=null;$('dPrev').hidden=true;$('dPaste').value='';renderAll();toast(mode==='merge'?'Données fusionnées':'Données importées');break}
+  case 'dWipe':$('dWipeBox').hidden=false;$('dWipeTxt').value='';$('dWipeYes').disabled=true;$('dWipeTxt').focus();break;
+  case 'dWipeNo':$('dWipeBox').hidden=true;break;
+  case 'dWipeYes':if($('dWipeTxt').value.trim().toUpperCase()!=='EFFACER')break;
+   try{localStorage.removeItem(KEY)}catch(e){}S=emptyState();save();$('dWipeBox').hidden=true;renderAll();toast('Toutes les données ont été effacées');break;
+ }
+});
+$('tForm').addEventListener('submit',e=>{
+ e.preventDefault();const v=num($('tV').value),d=$('tD').value||today();
+ if(v===null||v<=0){$('tErr').textContent='Indique un montant supérieur à 0.';$('tV').focus();return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('tErr').textContent='Date invalide.';return}
+ $('tErr').textContent='';const k=ymOf(d);if(!Array.isArray(S.trk[k]))S.trk[k]=[];
+ S.trk[k].push({d,n:$('tN').value.trim()||'Dépense',v:String(v),t:$('tT').value});save();
+ if(k!==curYM())toast('Ajoutée au mois de '+monthName(k));else toast('Dépense ajoutée');
+ $('tN').value='';$('tV').value='';$('tT').value='b';$('tD').value=today();$('tN').focus();renderT();hero();
+});
+$('tN').addEventListener('input',()=>{$('tT').value=FUN.test($('tN').value)?'e':'b'});
+document.addEventListener('keydown',e=>{
+ const t=e.target;
+ if(t.matches('[role=tab]')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const o=t.id==='tabM'?$('tabB'):$('tabM');o.focus();o.click();return}
+ if(e.key==='Enter'&&t.matches('#mRows input[data-k="ev"],#mRows input[data-k="m1"]')){e.preventDefault();const all=[...document.querySelectorAll('#mRows input:not([type=checkbox])')],n=all[all.indexOf(t)+1];if(n)n.focus();else $('mAdd').click();return}
+ if(e.key==='Enter'&&t.matches('#mRows input,#rRows input,#dRows input')){
+  e.preventDefault();const k=t.dataset.k,i=+t.dataset.i;
+  if(i===listOf(k).length-1)$({m:'mAdd',r:'rAdd',d:'dAdd'}[k]).click();
+  else document.querySelector(`input[data-k="${k}"][data-i="${i+1}"][data-f="n"]`)?.focus();
+ }
+});
+$('tD').value=today();$('tD').max=today();
+if(S.rule.k==='perso'){$('pB').value=S.rule.b??'';$('pE').value=S.rule.e??'';$('pS').value=S.rule.s??''}
+save();renderChips();renderM();renderB();renderT();renderG();showView(S.bv);nudge();fromHash();
+
+/* ---------- Application installable (PWA) ---------- */
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferredPrompt=null;
+if(!S.ui||typeof S.ui!=='object')S.ui={};
+function renderInstall(){
+ const st=isStandalone();
+ document.querySelectorAll('[data-instbox]').forEach(el=>el.hidden=st||!deferredPrompt);
+ document.querySelectorAll('[data-ioshelp]').forEach(el=>el.hidden=st||!isIOS()||!!(S.ui&&S.ui.iosHide));
+ if(st)$('appTxt').textContent='Tu utilises déjà l\'application installée. Elle fonctionne même sans connexion.';
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;renderInstall()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;renderInstall();toast('Application installée')});
+try{matchMedia('(display-mode: standalone)').addEventListener('change',renderInstall)}catch(e){}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-install')){if(!deferredPrompt){toast('Installation indisponible : utilise le menu de ton navigateur');return}
+  const p=deferredPrompt;deferredPrompt=null;renderInstall();try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==='dismissed'){deferredPrompt=null}}catch(_){}}
+ if(b.hasAttribute('data-iosdismiss')){if(!S.ui||typeof S.ui!=='object')S.ui={};S.ui.iosHide=true;save();renderInstall()}
+});
+renderInstall();
+
+/* hors ligne */
+const net=()=>{$('netBar').hidden=navigator.onLine!==false};
+window.addEventListener('online',()=>{net();toast('Connexion retrouvée')});
+window.addEventListener('offline',net);net();
+
+/* service worker et mises à jour */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ let waiting=null,reloading=false;
+ const showUpd=w=>{waiting=w;$('updBar').hidden=false};
+ $('updBtn').addEventListener('click',()=>{if(waiting){save();waiting.postMessage({type:'SKIP_WAITING'})}else location.reload()});
+ $('updLater').addEventListener('click',()=>{$('updBar').hidden=true});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+   if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)})});
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{});
+ });
+}
+}
+</script>
+</body>
+</html>
