@@ -2,7 +2,7 @@
    À CHAQUE MISE À JOUR DU SITE : augmente VERSION (v1 → v2 → v3…)
    pour que les utilisateurs reçoivent la nouvelle version.
    Ce fichier ne touche jamais aux données (localStorage). */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const PREFIX = 'ligne-etudiante-';
 const CACHE = PREFIX + VERSION;
 const FONTS = PREFIX + 'fonts';
