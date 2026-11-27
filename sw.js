@@ -2,7 +2,7 @@
    À CHAQUE MISE À JOUR DU SITE : augmente VERSION (v1 → v2 → v3…)
    pour que les utilisateurs reçoivent la nouvelle version.
    Ce fichier ne touche jamais aux données (localStorage). */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PREFIX = 'ligne-etudiante-';
 const CACHE = PREFIX + VERSION;
 const FONTS = PREFIX + 'fonts';
@@ -15,7 +15,8 @@ const CORE = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './qr-code.png'
 ];
 
 self.addEventListener('install', (event) => {
