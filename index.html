@@ -31,7 +31,7 @@
 (function(){try{var o=JSON.parse(localStorage.getItem('ligne-etudiante-v3')||'{}'),t=(o.ui&&o.ui.theme)||'light',d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#121316':'#ffffff')}catch(e){}})();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ligne Étudiante", "url": "https://rombser1.github.io/", "description": "Calculateur de moyenne de semestre avec coefficients, note à avoir au partiel, simulateur « Et si ? » et simulateur de budget étudiant. Gratuit, sans inscription, fonctionne hors ligne.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "fr", "isAccessibleForFree": true, "image": "https://rombser1.github.io/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer une moyenne avec des coefficients ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplie chaque note par son coefficient, additionne les résultats, puis divise par la somme des coefficients. Exemple : 12 (coef. 3) et 15 (coef. 1) donnent (36 + 15) ÷ 4 = 12,75. Le calculateur le fait pour toi, matière par matière et semestre par semestre."}}, {"@type": "Question", "name": "Quelle note faut-il pour valider un semestre ?", "acceptedAnswer": {"@type": "Answer", "text": "En licence, un semestre est en général validé avec une moyenne d'au moins 10/20, avec une compensation possible entre les matières ou les unités d'enseignement. Les règles exactes (notes éliminatoires, compensation, rattrapage) dépendent de ta formation : vérifie ton règlement des études. L'outil « Note à viser » calcule la note qu'il te faut à ton prochain partiel."}}, {"@type": "Question", "name": "Combien coûte un étudiant par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend surtout de la ville et du logement, qui représente souvent la plus grosse dépense. Plutôt que de te donner un chiffre moyen qui ne te correspond pas, le simulateur part de tes vrais revenus et de tes vraies dépenses. Pour des repères officiels et les aides possibles, consulte etudiant.gouv.fr et le site de la CAF."}}, {"@type": "Question", "name": "Comment faire un budget étudiant ?", "acceptedAnswer": {"@type": "Answer", "text": "Liste tes revenus du mois, puis tes dépenses en les classant en essentiel ou plaisir, et prévois une somme à épargner. Compare ensuite avec une règle de répartition comme 50/30/20, et suis tes vraies dépenses au fil du mois. Le simulateur de budget te guide pas à pas et propose des pistes adaptées à tes chiffres."}}, {"@type": "Question", "name": "Comment est calculée ma moyenne de semestre ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule d'abord la note de chaque matière à partir de ses évaluations, puis une moyenne pondérée par les coefficients des matières : chaque note est multipliée par son coefficient, on additionne, puis on divise par la somme des coefficients. Exemple : 12 (coef. 3) et 15 (coef. 1) donnent (36 + 15) ÷ 4 = 12,75."}}, {"@type": "Question", "name": "Et ma moyenne annuelle ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la moyenne des semestres que tu coches dans « Mes semestres » (par défaut les deux derniers), par exemple (S3 + S4) ÷ 2. C'est la règle la plus courante en licence, mais certaines formations pondèrent autrement : vérifie ton règlement des études. La moyenne générale, elle, prend en compte tous tes semestres."}}, {"@type": "Question", "name": "Comment fonctionnent les évaluations, les poids et les barèmes ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque matière peut contenir plusieurs évaluations. Sa note est la moyenne pondérée de ses évaluations notées. Exemple : CC 12/20 à 40 % et partiel 15/20 à 60 % donnent 12 × 0,4 + 15 × 0,6 = 13,80/20.\nTu peux exprimer les poids en % (le total doit faire 100 %) ou en coefficients (par exemple 1 et 2). Une note sur 10, 40 ou 100 est convertie automatiquement sur 20. Tant qu'une évaluation n'a pas de note, la note de la matière est marquée « provisoire ».\nOption rattrapage : si tu la coches, une évaluation nommée « Rattrapage » remplace la note finale de la matière quand elle est meilleure."}}, {"@type": "Question", "name": "Comment est calculée la note à viser ?", "acceptedAnswer": {"@type": "Answer", "text": "Le site cherche la note à obtenir à l'évaluation choisie pour que la moyenne du semestre atteigne ton objectif, en tenant compte de son poids dans la matière et du coefficient de la matière. Il calcule aussi la note qu'il faut pour que la matière atteigne 10/20. Au-delà du barème, l'objectif n'est pas atteignable avec cette seule évaluation ; en dessous de 0, il est déjà assuré."}}, {"@type": "Question", "name": "C'est quoi la règle 50 / 30 / 20 ?", "acceptedAnswer": {"@type": "Answer", "text": "Une méthode simple pour répartir ses revenus : environ 50 % pour l'essentiel (logement, courses, transport), 30 % pour les plaisirs (sorties, abonnements, shopping) et 20 % pour l'épargne. C'est un repère, pas une obligation : avec un loyer élevé, 60 / 25 / 15 est déjà très bien. Tu peux choisir ta règle, ou créer la tienne, dans « Ma répartition »."}}, {"@type": "Question", "name": "Comment fonctionne « Je peux encore dépenser » ?", "acceptedAnswer": {"@type": "Answer", "text": "On part de ce qui est disponible ce mois-ci (tes revenus moins ton épargne prévue), on retire ce que tu as déjà noté dans le suivi, puis on divise par le nombre de jours restants jusqu'à la fin du mois, aujourd'hui compris."}}, {"@type": "Question", "name": "Comment est calculé un objectif d'épargne ?", "acceptedAnswer": {"@type": "Answer", "text": "Montant restant à épargner (objectif moins ce que tu as déjà) divisé par le nombre de mois jusqu'à la date choisie. Le site compare ensuite le total de tes objectifs avec l'épargne prévue dans ton budget."}}, {"@type": "Question", "name": "À quoi sert le simulateur « Et si ? » ?", "acceptedAnswer": {"@type": "Answer", "text": "Il te permet de tester des notes que tu n'as pas encore, sans modifier tes vraies notes. Exemple : en Statistiques tu as 9,5 au CC (40 %) et ton partiel (60 %) n'a pas encore de note. Si tu mets le curseur du partiel à 12, la matière passe à 11,00/20 (9,5 × 0,4 + 12 × 0,6) et tu vois aussitôt l'effet sur ta moyenne du semestre et ta moyenne annuelle.\nLes scénarios prudent (10 partout), réaliste (ta moyenne actuelle dans chaque matière) et ambitieux (15 partout) donnent un aperçu rapide. « Appliquer ces notes » recopie les notes simulées dans tes vraies notes, après confirmation."}}, {"@type": "Question", "name": "Pourquoi mon résultat diffère de celui de mon université ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque formation a ses règles : compensation, notes éliminatoires, bonus, arrondis, rattrapages… Ce calculateur donne une estimation fiable de la moyenne pondérée, mais seul ton relevé officiel fait foi."}}, {"@type": "Question", "name": "Mes données sont-elles envoyées quelque part ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Rien n'est envoyé sur Internet : tes notes et tes montants restent dans ton navigateur, sur ton appareil. Si tu vides les données du navigateur ou utilises la navigation privée, ils disparaissent : pense à les exporter régulièrement depuis « Mes données »."}}, {"@type": "Question", "name": "Comment passer mes données de mon téléphone à mon ordinateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur ton téléphone, va dans « Mes données » et touche « Exporter mes données » : un fichier .json est créé. Envoie-le-toi (par e-mail, messagerie ou ton espace de stockage en ligne), puis ouvre le site sur ton ordinateur, va dans « Mes données » et choisis « Importer une sauvegarde ».\nSi le téléchargement ne marche pas sur ton téléphone, utilise « Copier mes données », colle le texte dans un message pour toi-même, puis sur l'ordinateur colle-le dans « Coller des données »."}}, {"@type": "Question", "name": "Comment l'avoir sur mon téléphone comme une application ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur Android, ou sur ordinateur avec Chrome ou Edge : touche le bouton « Installer l'application » (en haut de la page ou dans « Mes données »). S'il n'apparaît pas, ouvre le menu du navigateur (trois points), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».\nSur iPhone ou iPad : ouvre le site dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».\nUne fois installée, l'application fonctionne même sans connexion, et tes données sont les mêmes que sur le site dans ce navigateur. Quand une nouvelle version est disponible, un message te propose de la mettre à jour."}}, {"@type": "Question", "name": "Comment partager le site ?", "acceptedAnswer": {"@type": "Answer", "text": "Touche « Partager Ligne Étudiante », sur la carte d'accueil, sous le simulateur ou en bas de page. Sur téléphone, le menu de partage habituel s'ouvre. Sur ordinateur, tu peux copier le lien, l'envoyer par WhatsApp, Telegram, X, LinkedIn ou e-mail, ou montrer le QR code. Tes notes et ton budget ne sont jamais partagés."}}, {"@type": "Question", "name": "Comment donner mon avis ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilise le bouton « Donner mon avis » dans la section « Ton avis compte » ou en bas de page. Un court formulaire anonyme s'ouvre (2 minutes) : tu peux y dire ce qui t'est utile, ce qui manque ou ce qui ne marche pas."}}, {"@type": "Question", "name": "Comment fonctionne le planning de révisions ?", "acceptedAnswer": {"@type": "Answer", "text": "Le site répartit tes heures de révision entre aujourd'hui et chaque examen, selon tes disponibilités, l'urgence, la difficulté que tu as indiquée et le coefficient de la matière. Il fait revenir chaque matière à intervalles réguliers (révision espacée) et prévoit seulement une courte relecture le jour même de l'examen. Les séances que tu coches sont gardées : le planning ne recalcule que ce qu'il reste à faire."}}, {"@type": "Question", "name": "Comment ajouter mes partiels à mon calendrier ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l'onglet Partiels, touche « Ajouter à mon calendrier » : un fichier .ics est téléchargé. Sur iPhone, ouvre-le depuis la barre de téléchargement de Safari ou l'app Fichiers, puis touche « Tout ajouter ». Sur Android, ouvre-le avec Google Agenda. Sur ordinateur, double-clique dessus (Calendrier, Outlook) ou, dans Google Agenda sur le web, va dans Paramètres puis « Importer et exporter ». Chaque examen a un rappel la veille et 1 heure avant."}}, {"@type": "Question", "name": "Comment activer le mode sombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Touche le bouton rond en haut à droite de la page (soleil ou lune) et choisis « Sombre », pratique pour réviser le soir. « Automatique » suit le réglage de ton téléphone ou de ton ordinateur, et « Clair » remet l'affichage par défaut. Ton choix est mémorisé sur cet appareil."}}, {"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, entièrement, sans inscription et sans publicité."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer une moyenne avec des coefficients ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplie chaque note par son coefficient, additionne les résultats, puis divise par la somme des coefficients. Exemple : 12 (coef. 3) et 15 (coef. 1) donnent (36 + 15) ÷ 4 = 12,75. Le calculateur le fait pour toi, matière par matière et semestre par semestre."}}, {"@type": "Question", "name": "Quelle note faut-il pour valider un semestre ?", "acceptedAnswer": {"@type": "Answer", "text": "En licence, un semestre est en général validé avec une moyenne d'au moins 10/20, avec une compensation possible entre les matières ou les unités d'enseignement. Les règles exactes (notes éliminatoires, compensation, rattrapage) dépendent de ta formation : vérifie ton règlement des études. L'outil « Note à viser » calcule la note qu'il te faut à ton prochain partiel."}}, {"@type": "Question", "name": "Combien coûte un étudiant par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend surtout de la ville et du logement, qui représente souvent la plus grosse dépense. Plutôt que de te donner un chiffre moyen qui ne te correspond pas, le simulateur part de tes vrais revenus et de tes vraies dépenses. Pour des repères officiels et les aides possibles, consulte etudiant.gouv.fr et le site de la CAF."}}, {"@type": "Question", "name": "Comment faire un budget étudiant ?", "acceptedAnswer": {"@type": "Answer", "text": "Liste tes revenus du mois, puis tes dépenses en les classant en essentiel ou plaisir, et prévois une somme à épargner. Compare ensuite avec une règle de répartition comme 50/30/20, et suis tes vraies dépenses au fil du mois. Le simulateur de budget te guide pas à pas et propose des pistes adaptées à tes chiffres."}}, {"@type": "Question", "name": "Comment est calculée ma moyenne de semestre ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule d'abord la note de chaque matière à partir de ses évaluations, puis une moyenne pondérée par les coefficients des matières : chaque note est multipliée par son coefficient, on additionne, puis on divise par la somme des coefficients. Exemple : 12 (coef. 3) et 15 (coef. 1) donnent (36 + 15) ÷ 4 = 12,75."}}, {"@type": "Question", "name": "Et ma moyenne annuelle ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la moyenne des semestres que tu coches dans « Mes semestres » (par défaut les deux derniers), par exemple (S3 + S4) ÷ 2. C'est la règle la plus courante en licence, mais certaines formations pondèrent autrement : vérifie ton règlement des études. La moyenne générale, elle, prend en compte tous tes semestres."}}, {"@type": "Question", "name": "Comment fonctionnent les évaluations, les poids et les barèmes ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque matière peut contenir plusieurs évaluations. Sa note est la moyenne pondérée de ses évaluations notées. Exemple : CC 12/20 à 40 % et partiel 15/20 à 60 % donnent 12 × 0,4 + 15 × 0,6 = 13,80/20.\nTu peux exprimer les poids en % (le total doit faire 100 %) ou en coefficients (par exemple 1 et 2). Une note sur 10, 40 ou 100 est convertie automatiquement sur 20. Tant qu'une évaluation n'a pas de note, la note de la matière est marquée « provisoire ».\nOption rattrapage : si tu la coches, une évaluation nommée « Rattrapage » remplace la note finale de la matière quand elle est meilleure."}}, {"@type": "Question", "name": "Comment est calculée la note à viser ?", "acceptedAnswer": {"@type": "Answer", "text": "Le site cherche la note à obtenir à l'évaluation choisie pour que la moyenne du semestre atteigne ton objectif, en tenant compte de son poids dans la matière et du coefficient de la matière. Il calcule aussi la note qu'il faut pour que la matière atteigne 10/20. Au-delà du barème, l'objectif n'est pas atteignable avec cette seule évaluation ; en dessous de 0, il est déjà assuré."}}, {"@type": "Question", "name": "C'est quoi la règle 50 / 30 / 20 ?", "acceptedAnswer": {"@type": "Answer", "text": "Une méthode simple pour répartir ses revenus : environ 50 % pour l'essentiel (logement, courses, transport), 30 % pour les plaisirs (sorties, abonnements, shopping) et 20 % pour l'épargne. C'est un repère, pas une obligation : avec un loyer élevé, 60 / 25 / 15 est déjà très bien. Tu peux choisir ta règle, ou créer la tienne, dans « Ma répartition »."}}, {"@type": "Question", "name": "Comment fonctionne « Je peux encore dépenser » ?", "acceptedAnswer": {"@type": "Answer", "text": "On part de ce qui est disponible ce mois-ci (tes revenus moins ton épargne prévue), on retire ce que tu as déjà noté dans le suivi, puis on divise par le nombre de jours restants jusqu'à la fin du mois, aujourd'hui compris."}}, {"@type": "Question", "name": "Comment est calculé un objectif d'épargne ?", "acceptedAnswer": {"@type": "Answer", "text": "Montant restant à épargner (objectif moins ce que tu as déjà) divisé par le nombre de mois jusqu'à la date choisie. Le site compare ensuite le total de tes objectifs avec l'épargne prévue dans ton budget."}}, {"@type": "Question", "name": "À quoi sert le simulateur « Et si ? » ?", "acceptedAnswer": {"@type": "Answer", "text": "Il te permet de tester des notes que tu n'as pas encore, sans modifier tes vraies notes. Exemple : en Statistiques tu as 9,5 au CC (40 %) et ton partiel (60 %) n'a pas encore de note. Si tu mets le curseur du partiel à 12, la matière passe à 11,00/20 (9,5 × 0,4 + 12 × 0,6) et tu vois aussitôt l'effet sur ta moyenne du semestre et ta moyenne annuelle.\nLes scénarios prudent (10 partout), réaliste (ta moyenne actuelle dans chaque matière) et ambitieux (15 partout) donnent un aperçu rapide. « Appliquer ces notes » recopie les notes simulées dans tes vraies notes, après confirmation."}}, {"@type": "Question", "name": "Pourquoi mon résultat diffère de celui de mon université ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque formation a ses règles : compensation, notes éliminatoires, bonus, arrondis, rattrapages… Ce calculateur donne une estimation fiable de la moyenne pondérée, mais seul ton relevé officiel fait foi."}}, {"@type": "Question", "name": "Mes données sont-elles envoyées quelque part ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Rien n'est envoyé sur Internet : tes notes et tes montants restent dans ton navigateur, sur ton appareil. Si tu vides les données du navigateur ou utilises la navigation privée, ils disparaissent : pense à les exporter régulièrement depuis « Mes données »."}}, {"@type": "Question", "name": "Comment passer mes données de mon téléphone à mon ordinateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur ton téléphone, va dans « Mes données » et touche « Exporter mes données » : un fichier .json est créé. Envoie-le-toi (par e-mail, messagerie ou ton espace de stockage en ligne), puis ouvre le site sur ton ordinateur, va dans « Mes données » et choisis « Importer une sauvegarde ».\nSi le téléchargement ne marche pas sur ton téléphone, utilise « Copier mes données », colle le texte dans un message pour toi-même, puis sur l'ordinateur colle-le dans « Coller des données »."}}, {"@type": "Question", "name": "Comment l'avoir sur mon téléphone comme une application ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur Android, ou sur ordinateur avec Chrome ou Edge : touche le bouton « Installer l'application » (en haut de la page ou dans « Mes données »). S'il n'apparaît pas, ouvre le menu du navigateur (trois points), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».\nSur iPhone ou iPad : ouvre le site dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».\nUne fois installée, l'application fonctionne même sans connexion, et tes données sont les mêmes que sur le site dans ce navigateur. Quand une nouvelle version est disponible, un message te propose de la mettre à jour."}}, {"@type": "Question", "name": "Comment partager le site ?", "acceptedAnswer": {"@type": "Answer", "text": "Touche « Partager Ligne Étudiante », sur la carte d'accueil, sous le simulateur ou en bas de page. Sur téléphone, le menu de partage habituel s'ouvre. Sur ordinateur, tu peux copier le lien, l'envoyer par WhatsApp, Telegram, X, LinkedIn ou e-mail, ou montrer le QR code. Tes notes et ton budget ne sont jamais partagés."}}, {"@type": "Question", "name": "Comment donner mon avis ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilise le bouton « Donner mon avis » dans la section « Ton avis compte » ou en bas de page. Un court formulaire anonyme s'ouvre (2 minutes) : tu peux y dire ce qui t'est utile, ce qui manque ou ce qui ne marche pas."}}, {"@type": "Question", "name": "Comment utiliser le minuteur Pomodoro ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l'onglet Partiels, touche « Démarrer » sur une séance du jour, ou « Minuteur libre ». Le minuteur enchaîne 25 minutes de travail et 5 minutes de pause, avec une pause de 15 minutes tous les 4 cycles (durées réglables). Il reste en bas de l'écran pendant que tu navigues et garde l'heure juste même si ton téléphone se met en veille.\nChaque cycle de travail terminé s'ajoute à ta séance : quand le temps prévu est atteint, la séance se coche toute seule. Si tu arrêtes en cours de route après au moins 10 minutes, tu peux choisir d'enregistrer ce temps."}}, {"@type": "Question", "name": "Comment fonctionne le planning de révisions ?", "acceptedAnswer": {"@type": "Answer", "text": "Le site répartit tes heures de révision entre aujourd'hui et chaque examen, selon tes disponibilités, l'urgence, la difficulté que tu as indiquée et le coefficient de la matière. Il fait revenir chaque matière à intervalles réguliers (révision espacée) et prévoit seulement une courte relecture le jour même de l'examen. Les séances que tu coches sont gardées : le planning ne recalcule que ce qu'il reste à faire."}}, {"@type": "Question", "name": "Comment ajouter mes partiels à mon calendrier ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l'onglet Partiels, touche « Ajouter à mon calendrier » : un fichier .ics est téléchargé. Sur iPhone, ouvre-le depuis la barre de téléchargement de Safari ou l'app Fichiers, puis touche « Tout ajouter ». Sur Android, ouvre-le avec Google Agenda. Sur ordinateur, double-clique dessus (Calendrier, Outlook) ou, dans Google Agenda sur le web, va dans Paramètres puis « Importer et exporter ». Chaque examen a un rappel la veille et 1 heure avant."}}, {"@type": "Question", "name": "Comment activer le mode sombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Touche le bouton rond en haut à droite de la page (soleil ou lune) et choisis « Sombre », pratique pour réviser le soir. « Automatique » suit le réglage de ton téléphone ou de ton ordinateur, et « Clair » remet l'affichage par défaut. Ton choix est mémorisé sur cet appareil."}}, {"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, entièrement, sans inscription et sans publicité."}}]}</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -100,7 +100,38 @@ a{color:var(--ink)}
 .urg{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:6px}
 .days{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .days label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink)}
-.sess{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.sess{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sess label{cursor:pointer;min-width:0}
+.sess .go{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--blue);background:var(--card);color:var(--blue);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.sess .go:hover{background:var(--blue2)}
+.pomo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:min(380px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--blue);border-radius:18px;box-shadow:0 18px 50px var(--sh2)}
+.pmini{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}
+.pmini .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+.pmini .pn small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.pmini .pt{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.pib:hover{background:var(--soft)}
+.pib.p{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.pbig{padding:6px 18px 18px;border-top:1px solid var(--line)}
+.pring{position:relative;width:200px;height:200px;margin:12px auto 6px}
+.pring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.pring .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%}
+.pring .pc:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.pring .pc b{font-size:46px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.pring .pc small{color:var(--mut);font-weight:600;margin-top:6px}
+.pbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.pset{margin-top:12px;border-top:1px solid var(--line)}
+.pset summary{font-size:14px;padding:12px 40px 12px 0}
+.pset .exf{gap:8px}
+.pnext{margin-top:12px;background:var(--ok2);color:var(--okt);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.has-pomo .toast,body.has-pomo .updbar{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.has-pomo footer{padding-bottom:110px}
+.cbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:110px;margin-top:14px}
+.cbars div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.cbars i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--blue);min-height:3px}
+.cbars i.z{background:var(--track)}
+.cbars small{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.sess{grid-template-columns:28px minmax(0,1fr) auto}.sess .go{grid-column:2/-1;justify-self:start}.pomo{right:8px;left:8px;width:auto}}
 .sess:first-child{border-top:0}
 .sess .sn{font-weight:700}
 .sess .sd{font-size:13.5px;color:var(--mut)}
@@ -528,6 +559,7 @@ footer details>div p+p{margin-top:6px}
   <div class="tool">
    <div>
     <div class="box" style="background:var(--card)">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)"><span class="mut" style="font-size:14px">Envie de réviser sans planning ?</span><button class="ghost simbtn" type="button" data-pomo="" style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Minuteur libre</button></div>
      <h3 id="exFormT">Ajouter un examen</h3>
      <p class="mut" style="font-size:14px;margin:6px 0 14px">Lie-le à une évaluation sans note de l'onglet Moyenne pour voir ta note à viser.</p>
      <form class="exf" id="exForm" novalidate>
@@ -559,6 +591,11 @@ footer details>div p+p{margin-top:6px}
      <div id="plView" style="margin-top:10px" aria-live="polite"></div>
      <p class="note" id="plMsg"></p>
      <div class="acts"><button class="ghost" type="button" id="plRecalc">Recalculer mon planning</button><button class="ghost" type="button" id="plCopy">Copier mon planning</button><button class="ghost sharebtn" type="button" data-share="partiels">Partager avec ma promo</button></div>
+    </div>
+    <div class="box" style="background:var(--card)">
+     <h3>Ma concentration</h3>
+     <div class="grid2" id="cStats"></div>
+     <div class="cbars" id="cBars" aria-label="Minutes de révision des 7 derniers jours"></div>
     </div>
     <div class="box" style="background:var(--card)">
      <h3>Ma progression</h3>
@@ -775,6 +812,7 @@ footer details>div p+p{margin-top:6px}
    <li>Lie l'examen à une <strong>évaluation sans note</strong> de l'onglet Moyenne pour voir directement la note à viser.</li>
    <li>Indique tes <strong>disponibilités</strong> (heures par jour, jours de repos) : le planning se calcule tout seul.</li>
    <li>Chaque jour, regarde la vue <strong>Aujourd'hui</strong> et coche les séances faites. La vue <strong>Semaine</strong> montre les 7 prochains jours.</li>
+   <li>Touche <strong>« Démarrer »</strong> sur une séance du jour : le minuteur Pomodoro enchaîne 25 min de travail et 5 min de pause, et coche la séance quand le temps prévu est atteint.</li>
    <li>Touche <strong>« Ajouter à mon calendrier »</strong> pour recevoir un rappel la veille et 1 heure avant chaque examen.</li>
   </ol>
  </div>
@@ -802,6 +840,7 @@ footer details>div p+p{margin-top:6px}
   <details><summary>Comment l'avoir sur mon téléphone comme une application ?</summary><div><p>Sur Android, ou sur ordinateur avec Chrome ou Edge : touche le bouton « Installer l'application » (en haut de la page ou dans « Mes données »). S'il n'apparaît pas, ouvre le menu du navigateur (trois points), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p><p>Sur iPhone ou iPad : ouvre le site dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».</p><p>Une fois installée, l'application fonctionne même sans connexion, et tes données sont les mêmes que sur le site dans ce navigateur. Quand une nouvelle version est disponible, un message te propose de la mettre à jour.</p></div></details>
   <details><summary>Comment partager le site ?</summary><div><p>Touche « Partager Ligne Étudiante », sur la carte d'accueil, sous le simulateur ou en bas de page. Sur téléphone, le menu de partage habituel s'ouvre. Sur ordinateur, tu peux copier le lien, l'envoyer par WhatsApp, Telegram, X, LinkedIn ou e-mail, ou montrer le QR code. Tes notes et ton budget ne sont jamais partagés.</p></div></details>
   <details><summary>Comment donner mon avis ?</summary><div><p>Utilise le bouton « Donner mon avis » dans la section « Ton avis compte » ou en bas de page. Un court formulaire anonyme s'ouvre (2 minutes) : tu peux y dire ce qui t'est utile, ce qui manque ou ce qui ne marche pas.</p></div></details>
+  <details><summary>Comment utiliser le minuteur Pomodoro ?</summary><div><p>Dans l'onglet Partiels, touche « Démarrer » sur une séance du jour, ou « Minuteur libre ». Le minuteur enchaîne 25 minutes de travail et 5 minutes de pause, avec une pause de 15 minutes tous les 4 cycles (durées réglables). Il reste en bas de l'écran pendant que tu navigues et garde l'heure juste même si ton téléphone se met en veille.</p><p>Chaque cycle de travail terminé s'ajoute à ta séance : quand le temps prévu est atteint, la séance se coche toute seule. Si tu arrêtes en cours de route après au moins 10 minutes, tu peux choisir d'enregistrer ce temps.</p></div></details>
   <details><summary>Comment fonctionne le planning de révisions ?</summary><div><p>Le site répartit tes heures de révision entre aujourd'hui et chaque examen, selon tes disponibilités, l'urgence, la difficulté que tu as indiquée et le coefficient de la matière. Il fait revenir chaque matière à intervalles réguliers (révision espacée) et prévoit seulement une courte relecture le jour même de l'examen. Les séances que tu coches sont gardées : le planning ne recalcule que ce qu'il reste à faire.</p></div></details>
   <details><summary>Comment ajouter mes partiels à mon calendrier ?</summary><div><p>Dans l'onglet Partiels, touche « Ajouter à mon calendrier » : un fichier .ics est téléchargé. Sur iPhone, ouvre-le depuis la barre de téléchargement de Safari ou l'app Fichiers, puis touche « Tout ajouter ». Sur Android, ouvre-le avec Google Agenda. Sur ordinateur, double-clique dessus (Calendrier, Outlook) ou, dans Google Agenda sur le web, va dans Paramètres puis « Importer et exporter ». Chaque examen a un rappel la veille et 1 heure avant.</p></div></details>
   <details><summary>Comment activer le mode sombre ?</summary><div><p>Touche le bouton rond en haut à droite de la page (soleil ou lune) et choisis « Sombre », pratique pour réviser le soir. « Automatique » suit le réglage de ton téléphone ou de ton ordinateur, et « Clair » remet l'affichage par défaut. Ton choix est mémorisé sur cet appareil.</p></div></details>
@@ -908,6 +947,30 @@ footer details>div p+p{margin-top:6px}
   <div class="qr"><img src="./qr-code.png" alt="QR code vers https://rombser1.github.io/" width="120" height="120"><div><strong>QR code</strong><p class="mut" style="font-size:14px;margin-top:4px">À montrer en amphi ou à imprimer sur une affiche : on le scanne avec l'appareil photo du téléphone.</p><a href="./qr-code.png" download="ligne-etudiante-qr-code.png" style="font-size:14px;font-weight:600">Télécharger le QR code</a></div></div>
  </div>
 </div>
+<div class="pomo" id="pomo" hidden>
+ <div class="pmini"><div class="pn"><span id="pmName">Minuteur</span><small id="pmPhase">Travail</small></div><span class="pt" id="pmTime" aria-hidden="true">25:00</span>
+  <button class="pib p" type="button" id="pmPlay" aria-label="Démarrer"></button>
+  <button class="pib" type="button" id="pmExp" aria-expanded="false" aria-controls="pmBig" aria-label="Agrandir le minuteur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+ <div class="pbig" id="pmBig" hidden>
+  <div class="pring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--track)" stroke-width="8"></circle><circle id="pmArc" cx="60" cy="60" r="52" fill="none" style="stroke:var(--blue);transition:stroke-dashoffset .5s linear" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"></circle></svg>
+   <div class="pc" tabindex="0" id="pmFace" role="timer" aria-label="Minuteur, appuie sur Espace pour démarrer ou mettre en pause"><b id="pmBigTime">25:00</b><small id="pmCycle">Cycle 1</small></div></div>
+  <div class="pbtns"><button class="btn p" type="button" id="pmPlay2" style="min-height:46px">Démarrer</button><button class="ghost" type="button" id="pmSkip">Passer la phase</button><button class="ghost" type="button" id="pmStop" style="color:var(--bad)">Arrêter</button></div>
+  <div class="confirm" id="pmConfirm" hidden style="margin:12px 0 0"><p id="pmConfirmTxt"></p><div class="acts"><button class="ghost" type="button" id="pmKeep">Enregistrer ce temps</button><button class="ghost" type="button" id="pmDrop">Ne pas enregistrer</button><button class="ghost" type="button" id="pmCancel">Continuer</button></div></div>
+  <div class="pnext" id="pmNext" hidden></div>
+  <details class="pset"><summary>Réglages du minuteur</summary><div>
+   <div class="exf">
+    <label for="pmW">Travail (min)<input id="pmW" type="number" inputmode="numeric" min="15" max="60" step="5"></label>
+    <label for="pmS">Pause courte (min)<input id="pmS" type="number" inputmode="numeric" min="3" max="30" step="1"></label>
+    <label for="pmL">Pause longue (min)<input id="pmL" type="number" inputmode="numeric" min="3" max="30" step="1"></label>
+   </div>
+   <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer"><input type="checkbox" id="pmAuto"><span>Démarrer automatiquement la phase suivante</span></label>
+   <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer"><input type="checkbox" id="pmSound"><span>Son et vibration en fin de phase</span></label>
+   <button class="ghost" type="button" id="pmNotif" style="margin-top:4px">Activer les alertes du navigateur</button>
+   <p class="note" id="pmNotifTxt"></p>
+  </div></details>
+ </div>
+ <span class="vh" aria-live="polite" id="pmLive"></span>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="updbar" id="updBar" role="alert" hidden><span>Nouvelle version disponible</span><button class="btn p" type="button" id="updBtn" style="min-height:40px;padding:0 16px">Mettre à jour</button><button class="x" type="button" id="updLater" aria-label="Plus tard">×</button></div>
 
@@ -958,6 +1021,12 @@ function migrate(o){
  if(!Array.isArray(o.exams.set.rest))o.exams.set.rest=[];
  if(!o.exams.log||typeof o.exams.log!=='object'||Array.isArray(o.exams.log))o.exams.log={};
  if(!['day','week'].includes(o.exams.pv))o.exams.pv='day';
+ if(!o.pomo||typeof o.pomo!=='object'||Array.isArray(o.pomo))o.pomo={};
+ const ps=o.pomo.set&&typeof o.pomo.set==='object'?o.pomo.set:{};
+ o.pomo.set={w:Math.min(60,Math.max(15,+ps.w||25)),s:Math.min(30,Math.max(3,+ps.s||5)),l:Math.min(30,Math.max(3,+ps.l||15)),auto:ps.auto===true,sound:ps.sound!==false};
+ if(!o.pomo.hist||typeof o.pomo.hist!=='object'||Array.isArray(o.pomo.hist))o.pomo.hist={};
+ if(!o.pomo.free||typeof o.pomo.free!=='object'||Array.isArray(o.pomo.free))o.pomo.free={};
+ if(o.pomo.run&&(typeof o.pomo.run!=='object'||!['work','short','long'].includes(o.pomo.run.phase)))o.pomo.run=null;
  if(typeof o.yearAuto!=='boolean')o.yearAuto=true;
  if(!Array.isArray(o.yearSel))o.yearSel=[];
  o.yearSel=o.yearSel.filter(id=>o.sems.some(x=>x.id===id));
@@ -994,8 +1063,8 @@ const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5
 const autoYear=()=>{if(S.yearAuto)S.yearSel=S.sems.slice(-2).map(x=>x.id)};
 const nextName=()=>{let mx=0;S.sems.forEach(x=>{const m=/(\d+)/.exec(x.nom||'');if(m)mx=Math.max(mx,+m[1])});return 'Semestre '+Math.max(mx+1,S.sems.length+1)};
 let tt,undoFn=null;
-const toast=(m,undo)=>{const t=$('toast');undoFn=undo||null;t.textContent='';const sp=document.createElement('span');sp.textContent=m;t.append(sp);
- if(undo){const b=document.createElement('button');b.type='button';b.id='undoBtn';b.textContent='Annuler';t.append(b)}
+const toast=(m,undo,label)=>{const t=$('toast');undoFn=undo||null;t.textContent='';const sp=document.createElement('span');sp.textContent=m;t.append(sp);
+ if(undo){const b=document.createElement('button');b.type='button';b.id='undoBtn';b.textContent=label||'Annuler';t.append(b)}
  t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('on');undoFn=null},undo?6000:2200)};
 function statusOf(a){
  return a>=16?['Très bien','var(--ok2)','var(--okt)']:a>=14?['Bien','var(--ok2)','var(--okt)']:a>=12?['Assez bien','var(--blue2)','var(--bluet)']:a>=10?['Validé','var(--blue2)','var(--bluet)']:['Sous la moyenne','var(--bad2)','var(--badt)'];
@@ -1410,10 +1479,10 @@ function sumB(){
 }
 
 /* ---------- Mes données ---------- */
-const FORMAT=4,MAXB=2*1024*1024;
+const FORMAT=5,MAXB=2*1024*1024;
 const daysSince=d=>{const t=Date.parse(d);return isFinite(t)?Math.floor((Date.parse(today())-t)/864e5):0};
 const fmtDate=d=>{const t=new Date(d+'T12:00:00');return isFinite(t)?t.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):d};
-const FIELDS=['sems','sem','yearSel','yearAuto','r','d','s','rule','goals','trk','bv','sim','exams'];
+const FIELDS=['sems','sem','yearSel','yearAuto','r','d','s','rule','goals','trk','bv','sim','exams','pomo'];
 function payload(){const data={};FIELDS.forEach(k=>data[k]=clone(S[k]));return {app:'ligne-etudiante',format:FORMAT,exportedAt:new Date().toISOString(),data}}
 function nudge(){
  const base=S.lastExport||S.firstUse,n=daysSince(base),show=n>30;
@@ -1464,7 +1533,12 @@ function clean(o){
    const st=E.set&&typeof E.set==='object'?E.set:{};
    const set={wk:nstr(st.wk,0,16)||'2',we:nstr(st.we,0,16)||'3',rest:Array.isArray(st.rest)?[...new Set(st.rest.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))]:[],start:typeof st.start==='string'&&D.test(st.start)?st.start:''};
    const log={};if(E.log&&typeof E.log==='object'&&!Array.isArray(E.log))Object.keys(E.log).filter(k=>D.test(k)).slice(0,800).forEach(k=>{const v=E.log[k];if(!v||typeof v!=='object')return;const o2={};Object.keys(v).slice(0,100).forEach(id=>{if(/^[a-z0-9]{1,30}$/.test(id)){const h=nstr(v[id],0,24);if(h!=='')o2[id]=h}});if(Object.keys(o2).length)log[k]=o2});
-   return {list,set,log,pv:E.pv==='week'?'week':'day'}})()
+   return {list,set,log,pv:E.pv==='week'?'week':'day'}})(),
+  pomo:(()=>{const P=o.pomo&&typeof o.pomo==='object'&&!Array.isArray(o.pomo)?o.pomo:{},st=P.set&&typeof P.set==='object'?P.set:{},D=/^\d{4}-\d{2}-\d{2}$/;
+   const cl=(v,a,b,d)=>{const x=Math.round(+v);return Number.isFinite(x)&&x>=a&&x<=b?x:d};
+   const hist={};if(P.hist&&typeof P.hist==='object'&&!Array.isArray(P.hist))Object.keys(P.hist).filter(k=>D.test(k)).slice(0,800).forEach(k=>{const h=P.hist[k];if(h&&typeof h==='object')hist[k]={min:cl(h.min,0,1440,0),cycles:cl(h.cycles,0,200,0)}});
+   const free={};if(P.free&&typeof P.free==='object'&&!Array.isArray(P.free))Object.keys(P.free).filter(k=>D.test(k)).slice(0,800).forEach(k=>{const v=nstr(P.free[k],0,24);if(v!=='')free[k]=v});
+   return {set:{w:cl(st.w,15,60,25),s:cl(st.s,3,30,5),l:cl(st.l,3,30,15),auto:st.auto===true,sound:st.sound!==false},hist,free,run:null}})()
  };
  if(!out.r.length)out.r=[{n:'',v:''}];if(!out.d.length)out.d=[{n:'',v:''}];
  return out;
@@ -1481,14 +1555,16 @@ function readBackup(text){
   if(o.format>FORMAT)throw new Error('Cette sauvegarde vient d\'une version plus récente du site : recharge la page et réessaie.');
   if(!o.data||typeof o.data!=='object')throw new Error('La sauvegarde ne contient pas de données.');
   const data=clean(o.data);
-  const nx=data.exams.list.length;
+  const nx=data.exams.list.length,ncy=Object.values(data.pomo.hist).reduce((a,h)=>a+h.cycles,0);
   const ne=data.sems.reduce((s,x)=>s+x.matieres.reduce((t,m)=>t+m.notes.length,0),0),nm=data.sems.reduce((s,x)=>s+x.matieres.length,0),nt=Object.values(data.trk).reduce((s,L)=>s+L.length,0);
   const when=typeof o.exportedAt==='string'&&isFinite(Date.parse(o.exportedAt))?new Date(o.exportedAt).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'inconnue';
-  $('dSum').innerHTML=[`Sauvegarde du ${when}`,`${data.sems.length} semestre${data.sems.length>1?'s':''}, ${nm} matière${nm>1?'s':''} et ${ne} évaluation${ne>1?'s':''}`,`${data.r.filter(x=>x.n||x.v).length} revenu(s) et ${data.d.filter(x=>x.n||x.v).length} dépense(s) prévue(s)`,`${nt} dépense${nt>1?'s':''} suivie${nt>1?'s':''} sur ${Object.keys(data.trk).length} mois`,`${data.goals.length} objectif${data.goals.length>1?'s':''} d'épargne`,`${nx} examen${nx>1?'s':''}`].map(t=>`<li>${esc(t)}</li>`).join('');
+  $('dSum').innerHTML=[`Sauvegarde du ${when}`,`${data.sems.length} semestre${data.sems.length>1?'s':''}, ${nm} matière${nm>1?'s':''} et ${ne} évaluation${ne>1?'s':''}`,`${data.r.filter(x=>x.n||x.v).length} revenu(s) et ${data.d.filter(x=>x.n||x.v).length} dépense(s) prévue(s)`,`${nt} dépense${nt>1?'s':''} suivie${nt>1?'s':''} sur ${Object.keys(data.trk).length} mois`,`${data.goals.length} objectif${data.goals.length>1?'s':''} d'épargne`,`${nx} examen${nx>1?'s':''}`,`${ncy} cycle${ncy>1?'s':''} Pomodoro`].map(t=>`<li>${esc(t)}</li>`).join('');
   pending=data;document.querySelector('input[name=imode][value=replace]').checked=true;$('dPrev').hidden=false;$('dImpYes').focus();
  }catch(e){$('dErr').textContent=e.message||'Import impossible.';$('dErr').hidden=false}
 }
 function mergeIn(data){
+ Object.keys(data.pomo.hist).forEach(k=>{if(!S.pomo.hist[k])S.pomo.hist[k]=data.pomo.hist[k]});
+ Object.keys(data.pomo.free).forEach(k=>{if(!S.pomo.free[k])S.pomo.free[k]=data.pomo.free[k]});
  const ids=new Set(S.exams.list.map(x=>x.id));data.exams.list.forEach(x=>{if(!ids.has(x.id)&&!S.exams.list.some(y=>y.mat===x.mat&&y.date===x.date&&y.type===x.type))S.exams.list.push(x)});
  Object.keys(data.exams.log).forEach(k=>{S.exams.log[k]=Object.assign({},data.exams.log[k],S.exams.log[k]||{})});
  const names=new Set(S.sems.map(x=>(x.nom||'').toLowerCase()));
@@ -1500,7 +1576,7 @@ function renderAll(){
  $('pB').value=S.rule.b??'';$('pE').value=S.rule.e??'';$('pS').value=S.rule.s??'';
  renderM();renderB();renderT();renderG();showView(S.bv);nudge();renderP();
 }
-function emptyState(){return {sems:[{id:'s1',nom:'Semestre 1',matieres:[newMat()]},{id:'s2',nom:'Semestre 2',matieres:[newMat()]}],sem:'s1',yearAuto:true,yearSel:['s1','s2'],r:[{n:'',v:''}],d:[{n:'',v:''}],s:'',rule:{k:'503020',b:50,e:30,s:20},goals:[],trk:{},bv:'plan',firstUse:today(),exams:{list:[],set:{wk:'2',we:'3',rest:[],start:''},log:{},pv:'day'}}}
+function emptyState(){return {sems:[{id:'s1',nom:'Semestre 1',matieres:[newMat()]},{id:'s2',nom:'Semestre 2',matieres:[newMat()]}],sem:'s1',yearAuto:true,yearSel:['s1','s2'],r:[{n:'',v:''}],d:[{n:'',v:''}],s:'',rule:{k:'503020',b:50,e:30,s:20},goals:[],trk:{},bv:'plan',firstUse:today(),exams:{list:[],set:{wk:'2',we:'3',rest:[],start:''},log:{},pv:'day'},pomo:{set:{w:25,s:5,l:15,auto:false,sound:true},hist:{},free:{},run:null}}}
 
 /* ---------- Partiels et planning ---------- */
 const DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
@@ -1594,7 +1670,8 @@ function calcP(){
  if(S.exams.pv==='day'){
   const L=P.days[t0]||[];
   $('plView').innerHTML=!P.up.length?'':L.length?L.map(e=>{const x=names[e.id],dn=(num(log[e.id])||0)>=e.h,ns=Math.max(1,Math.round(e.h/0.75));
-   return `<label class="sess${dn?' done':''}"><input type="checkbox" data-sess="${esc(e.id)}" data-h="${e.h}"${dn?' checked':''}><span><span class="sn">${esc(x?exName(x):'Examen')}</span><span class="sd" style="display:block">${e.rl?'Courte relecture avant l\'examen':ns>1?`${ns} séances de ${fmtH(e.h/ns)}`:'1 séance'}</span></span><b style="white-space:nowrap">${esc(fmtH(e.h))}</b></label>`}).join('')
+   const dn2=num(log[e.id])||0,cid='ss-'+e.id;
+   return `<div class="sess${dn?' done':''}"><input type="checkbox" id="${esc(cid)}" data-sess="${esc(e.id)}" data-h="${e.h}"${dn?' checked':''}><label for="${esc(cid)}"><span class="sn">${esc(x?exName(x):'Examen')}</span><span class="sd" style="display:block">${e.rl?'Courte relecture avant l\'examen':ns>1?`${ns} séances de ${fmtH(e.h/ns)}`:'1 séance'}${dn2&&!dn?` · ${esc(fmtH(dn2))} déjà faites`:''}</span></label><b style="white-space:nowrap">${esc(fmtH(e.h))}</b>${dn?'':`<button class="go" type="button" data-pomo="${esc(e.id)}" aria-label="Démarrer le minuteur pour ${esc(x?exName(x):'cette séance')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Démarrer</button>`}</div>`}).join('')
    :`<div class="empty">${S.exams.set.rest.includes(wday(t0))?'Jour de repos : profites-en !':P.start>t0?'Tes révisions commencent plus tard.':'Rien de prévu aujourd\'hui.'}</div>`;
  }else{
   let h='';for(let k=0;k<7;k++){const d=addD(t0,k),L=P.days[d]||[],ex=S.exams.list.filter(x=>x.date===d);
@@ -1604,6 +1681,7 @@ function calcP(){
  /* encouragement */
  const mon=addD(t0,-((wday(t0)+6)%7));let wk=0;Object.keys(S.exams.log).forEach(d=>{if(d>=mon&&d<=t0)Object.values(S.exams.log[d]).forEach(v=>wk+=num(v)||0)});
  $('plMsg').textContent=wk?`${fmtH(wk)} de révision faites cette semaine. Continue à ce rythme.`:'';
+ renderConc();
  $('plProg').innerHTML=P.up.length?P.up.map(x=>{const H2=num(x.h)||0,dn=Math.min(doneFor(x.id),H2),p=H2?dn/H2*100:0;
   return `<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(exName(x))}</span><b style="white-space:nowrap">${esc(fmtH(dn))} / ${esc(fmtH(H2))}</b></div><div class="strack"><i style="width:${p}%;background:${p>=100?'var(--ok)':'var(--blue)'}"></i></div></div>`}).join(''):'<p class="mut">Ta progression par examen s\'affichera ici.</p>';
 }
@@ -1667,6 +1745,95 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  }
 });
 exFormReset();
+
+/* ---------- Minuteur Pomodoro ---------- */
+const PTEST=/[?&]test-minuteur/.test(location.search);const MIN=PTEST?1000:60000;
+const PLAYI='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSEI='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const PH={work:'Travail',short:'Pause courte',long:'Pause longue'};
+let pTick=null,pAudio=null,pBigOpen=false,pTitle=document.title;
+const PR=()=>S.pomo.run;
+const pDur=ph=>(ph==='work'?S.pomo.set.w:ph==='short'?S.pomo.set.s:S.pomo.set.l)*MIN;
+const pLeft=()=>{const r=PR();if(!r)return 0;return r.end?Math.max(0,r.end-Date.now()):r.left};
+const mmss=ms=>{const t=Math.ceil(ms/1000),m=Math.floor(t/60),s=t%60;return pad(m)+':'+pad(s)};
+const pExam=id=>id?S.exams.list.find(x=>x.id===id):null;
+const pName=r=>{const x=pExam(r.exam);return x?exName(x):'Révision libre'};
+function pBeep(){if(!S.pomo.set.sound)return;try{navigator.vibrate&&navigator.vibrate([200,120,200])}catch(e){}
+ try{pAudio=pAudio||new (window.AudioContext||window.webkitAudioContext)();const t=pAudio.currentTime;[0,.28].forEach(d=>{const o=pAudio.createOscillator(),g=pAudio.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g).connect(pAudio.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
+async function pNotify(txt){try{if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification)reg.showNotification('Ligne Étudiante',{body:txt,icon:'./icon-192.png',tag:'pomo'});else new Notification('Ligne Étudiante',{body:txt})}catch(e){}}
+/* temps de travail crédité au planning et aux statistiques */
+function pCredit(ms,examId){
+ const min=Math.round(ms/MIN);if(min<=0)return;const d=today(),h=+(min/60).toFixed(2);
+ if(!S.pomo.hist[d])S.pomo.hist[d]={min:0,cycles:0};S.pomo.hist[d].min+=min;
+ if(examId&&pExam(examId)){if(!S.exams.log[d])S.exams.log[d]={};const before=num(S.exams.log[d][examId])||0;S.exams.log[d][examId]=String(+(before+h).toFixed(2));
+  const P=plan(),e=(P.days[d]||[]).find(y=>y.id===examId);
+  if(e&&before<e.h&&before+h>=e.h){const x=pExam(examId);const nxt=(P.days[d]||[]).find(y=>y.id!==examId&&(num(S.exams.log[d][y.id])||0)<y.h);
+   $('pmNext').hidden=false;$('pmNext').innerHTML=`<span>Séance de ${esc(x.mat||'révision')} terminée : ${esc(fmtH(before+h))}.</span>`+(nxt?`<button class="ghost" type="button" data-pomonext="${esc(nxt.id)}" style="min-height:38px">Séance suivante : ${esc(pExam(nxt.id)?.mat||'')}</button>`:'');
+   toast(`Séance de ${x.mat||'révision'} terminée : ${fmtH(before+h)}`)}}
+ else{S.pomo.free[d]=String(+((num(S.pomo.free[d])||0)+h).toFixed(2))}
+}
+function pPhaseEnd(silent){
+ const r=PR();if(!r)return;
+ if(r.phase==='work'){pCredit(pDur('work'),r.exam);const d=today();if(!S.pomo.hist[d])S.pomo.hist[d]={min:0,cycles:0};S.pomo.hist[d].cycles++;r.cycle=(r.cycle||1)+1}
+ const next=r.phase==='work'?(((r.cycle-1)%4===0)?'long':'short'):'work';
+ r.phase=next;const dur=pDur(next);
+ if(S.pomo.set.auto&&!silent){r.end=Date.now()+dur;r.left=dur}else{r.end=null;r.left=dur}
+ r.wstart=next==='work'&&r.end?Date.now():null;
+ save();const msg=next==='work'?'Pause terminée : on reprend le travail.':`Bravo, cycle terminé ! ${PH[next]} de ${Math.round(dur/MIN)} min.`;
+ $('pmLive').textContent=msg;if(!silent){pBeep();pNotify(msg)}
+ if(typeof calcP==='function'&&!$('panP').hidden)calcP();pRender();
+}
+function pStart(examId){
+ if(!PR()||PR().exam!==(examId||'')){S.pomo.run={exam:examId||'',phase:'work',cycle:1,end:null,left:pDur('work'),wstart:null}}
+ const r=PR();if(!r.end){r.end=Date.now()+r.left;if(r.phase==='work')r.wstart=Date.now()-(pDur('work')-r.left)}
+ try{pAudio=pAudio||new (window.AudioContext||window.webkitAudioContext)();pAudio.resume&&pAudio.resume()}catch(e){}
+ $('pmNext').hidden=true;save();pLoop();pRender();
+}
+function pPause(){const r=PR();if(!r||!r.end)return;r.left=Math.max(0,r.end-Date.now());r.end=null;save();pRender()}
+function pToggle(){const r=PR();if(!r)return;r.end?pPause():pStart(r.exam)}
+function pElapsedWork(){const r=PR();if(!r||r.phase!=='work')return 0;return pDur('work')-pLeft()}
+function pStopNow(keep){const r=PR();if(keep&&r&&r.phase==='work')pCredit(pElapsedWork(),r.exam);S.pomo.run=null;save();clearInterval(pTick);pTick=null;$('pmConfirm').hidden=true;document.title=pTitle;pRender();if(typeof calcP==='function')calcP()}
+function pLoop(){clearInterval(pTick);pTick=setInterval(()=>{const r=PR();if(!r){clearInterval(pTick);return}if(r.end&&r.end<=Date.now()){pPhaseEnd(false);if(!PR().end){}}pRender()},500)}
+function pRender(){
+ const r=PR(),box=$('pomo');box.hidden=!r;document.body.classList.toggle('has-pomo',!!r);
+ if(!r){document.title=pTitle;return}
+ const left=pLeft(),run=!!r.end,dur=pDur(r.phase),t=mmss(left);
+ $('pmName').textContent=pName(r);$('pmPhase').textContent=PH[r.phase]+(run?'':' · en pause');$('pmTime').textContent=t;$('pmBigTime').textContent=t;
+ $('pmCycle').textContent=r.phase==='work'?`Cycle ${r.cycle||1}`:PH[r.phase];
+ $('pmPlay').innerHTML=run?PAUSEI:PLAYI;$('pmPlay').setAttribute('aria-label',run?'Mettre en pause':'Démarrer');$('pmPlay2').textContent=run?'Pause':(left<dur?'Reprendre':'Démarrer');
+ $('pmArc').style.strokeDashoffset=String(326.73*(1-(dur?left/dur:0)));$('pmArc').style.stroke=r.phase==='work'?'var(--blue)':'var(--ok)';
+ $('pmBig').hidden=!pBigOpen;$('pmExp').setAttribute('aria-expanded',pBigOpen);$('pmExp').style.transform=pBigOpen?'rotate(180deg)':'';
+ document.title=run?`${t} · ${PH[r.phase]}`:pTitle;
+}
+function pSettings(){const st=S.pomo.set;$('pmW').value=st.w;$('pmS').value=st.s;$('pmL').value=st.l;$('pmAuto').checked=st.auto;$('pmSound').checked=st.sound;
+ const n='Notification' in window?Notification.permission:'unsupported';$('pmNotif').hidden=n==='granted'||n==='unsupported';$('pmNotifTxt').textContent=n==='granted'?'Alertes du navigateur activées.':n==='denied'?'Alertes refusées dans les réglages du navigateur.':n==='unsupported'?'Ton navigateur ne propose pas d\'alertes.':'Facultatif : prévient quand une phase se termine alors que tu es sur une autre application.'}
+function renderConc(){
+ if(!$('cStats'))return;const t0=today(),H2=S.pomo.hist;let wk=0,cy=0,streak=0;const mon=addD(t0,-((wday(t0)+6)%7));
+ Object.keys(H2).forEach(d=>{cy+=H2[d].cycles||0;if(d>=mon&&d<=t0)wk+=H2[d].min||0});
+ for(let d=t0;H2[d]&&H2[d].cycles>0;d=addD(d,-1))streak++;
+ if(!streak&&H2[addD(t0,-1)]&&H2[addD(t0,-1)].cycles>0)for(let d=addD(t0,-1);H2[d]&&H2[d].cycles>0;d=addD(d,-1))streak++;
+ const freeT=Object.values(S.pomo.free).reduce((a,v)=>a+(num(v)||0),0);
+ $('cStats').innerHTML=[['Aujourd\'hui',fmtH((H2[t0]?.min||0)/60)],['Cette semaine',fmtH(wk/60)],['Cycles terminés',String(cy)],['Jours d\'affilée',String(streak)]].map(([a,b])=>`<div><small>${a}</small><strong>${esc(b)}</strong></div>`).join('')+(freeT?`<div style="grid-column:1/-1"><small>Révisions libres</small><strong>${esc(fmtH(freeT))}</strong></div>`:'');
+ const days=[...Array(7)].map((_,k)=>addD(t0,k-6)),mx=Math.max(30,...days.map(d=>H2[d]?.min||0));
+ $('cBars').innerHTML=days.map(d=>{const m=H2[d]?.min||0;return `<div title="${esc(fmtDay(d))} : ${m} min"><i class="${m?'':'z'}" style="height:${Math.max(3,m/mx*80)}px"></i><small>${esc(DAYS[wday(d)].slice(0,2))}</small></div>`}).join('');
+}
+$('pmPlay').addEventListener('click',pToggle);$('pmPlay2').addEventListener('click',pToggle);
+$('pmExp').addEventListener('click',()=>{pBigOpen=!pBigOpen;pSettings();pRender();if(pBigOpen)$('pmFace').focus()});
+$('pmFace').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pToggle()}});
+$('pmSkip').addEventListener('click',()=>{const r=PR();if(!r)return;if(r.phase==='work'){const el=pElapsedWork();if(el>=10*MIN)pCredit(el,r.exam);r.phase='short';r.cycle=(r.cycle||1)+1;r.end=null;r.left=pDur('short');save();pRender();$('pmLive').textContent='Pause courte.'}else{r.phase='work';r.end=null;r.left=pDur('work');save();pRender();$('pmLive').textContent='Travail.'}});
+$('pmStop').addEventListener('click',()=>{const r=PR();if(!r)return;const el=pElapsedWork();if(r.phase==='work'&&el>=10*MIN){$('pmConfirmTxt').textContent=`Tu as travaillé ${Math.round(el/MIN)} min sur ce cycle. Enregistrer ce temps dans ton planning ?`;$('pmConfirm').hidden=false;$('pmKeep').focus()}else pStopNow(false)});
+$('pmKeep').addEventListener('click',()=>{pStopNow(true);toast('Temps enregistré');renderConc()});
+$('pmDrop').addEventListener('click',()=>pStopNow(false));
+$('pmCancel').addEventListener('click',()=>{$('pmConfirm').hidden=true});
+$('pmNotif').addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}pSettings()});
+['pmW','pmS','pmL'].forEach(id=>$(id).addEventListener('change',()=>{const k={pmW:'w',pmS:'s',pmL:'l'}[id],v=Math.round(+$(id).value),lo=k==='w'?15:3,hi=k==='w'?60:30;S.pomo.set[k]=Math.min(hi,Math.max(lo,v||({w:25,s:5,l:15})[k]));$(id).value=S.pomo.set[k];const r=PR();if(r&&!r.end&&r.phase===({w:'work',s:'short',l:'long'})[k])r.left=pDur(r.phase);save();pRender()}));
+$('pmAuto').addEventListener('change',()=>{S.pomo.set.auto=$('pmAuto').checked;save()});
+$('pmSound').addEventListener('change',()=>{S.pomo.set.sound=$('pmSound').checked;save()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pomo],[data-pomonext]');if(!b)return;const id=b.dataset.pomonext!==undefined?b.dataset.pomonext:b.dataset.pomo;
+ if(PR()&&PR().end&&PR().exam!==id){toast('Un minuteur est déjà en cours : arrête-le d\'abord');pBigOpen=true;pRender();return}
+ pBigOpen=true;pSettings();pStart(id);renderConc();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const r=PR();if(r&&r.end&&r.end<=Date.now())pPhaseEnd(true);pRender();renderConc()}});
+/* reprise après rechargement */
+(()=>{const r=PR();if(!r)return;if(r.end&&r.end<=Date.now())pPhaseEnd(true);pLoop();pRender()})();
 
 /* ---------- Événements ---------- */
 const listOf=k=>k==='m'?cur().matieres:k==='g'?S.goals:S[k];
